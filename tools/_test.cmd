@@ -38,5 +38,9 @@ set /p "AVECNODE=Inclure Node.js dans la livraison ? (o/N) : "
 if /i "%AVECNODE%"=="o" (node serveur\livrer.js --env test --avec-node) else (node serveur\livrer.js --env test)
 git tag test-v%VER% >nul 2>&1
 echo.
-echo Donnez le zip (dossier serveur\livraison) a la personne qui teste.
+echo Donnez le zip a la personne qui teste, ou publiez-le sur GitHub.
+set "PUB="
+set /p "PUB=Publier le zip sur GitHub ? (o/N) : "
+if /i "%PUB%"=="o" call "%~dp0_publier.cmd" test
+echo.
 echo Si le test est concluant : choix 3 du menu (Passer en PROD).

@@ -29,4 +29,6 @@ if /i "%AVECNODE%"=="o" (node serveur\livrer.js --env prod --avec-node) else (no
 git tag prod-v%VER% >nul 2>&1
 echo.
 echo Version %VER% livree en PROD. Vous pouvez poursuivre le travail : le prochain changement sera la version suivante.
-echo Pour publier sur GitHub : choix 4 du menu.
+set "PUB="
+set /p "PUB=Publier le zip sur GitHub ? (o/N) : "
+if /i "%PUB%"=="o" call "%~dp0_publier.cmd" prod
