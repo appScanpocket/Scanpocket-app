@@ -61,7 +61,7 @@ const PAIRES = [
   ['session refusee par la base, reconnecte-toi', 'session refusee par la base, reconnectez-vous'],
   ['session expiree, reconnecte-toi', 'session expiree, reconnectez-vous'],
   ['Utilise une autre adresse ou demande à un administrateur.', 'Utilisez une autre adresse ou demandez à un administrateur.'],
-  ['E-mail ou mot de passe incorrect. Première fois ? Appuie sur « Première fois : créer mon compte ».', 'E-mail ou mot de passe incorrect. Première fois ? Utilisez « Première fois : j\'ai un code ».'],
+  ['E-mail ou mot de passe incorrect. Première fois ? Appuie sur « Première fois : créer mon compte ».', 'E-mail ou mot de passe incorrect. Première fois ? Utilisez « Première fois : j\\\'ai un code ».'],
   /* modeles de messages (application et service : ils doivent rester identiques) */
   ['Ta demande a été', 'Votre demande a été'],
   ['Si tu le lis, l\'envoi fonctionne.', 'Si vous lisez ce message, l\'envoi fonctionne.'],

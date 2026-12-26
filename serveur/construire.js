@@ -51,6 +51,8 @@ html = rt.texte;
 if (rt.absentes.length && process.env.TON_DETAIL) console.log('ton : ' + rt.absentes.length + ' entree(s) sans effet (deja traitees ou absentes)');
 const reste = ton.restes(html);
 if (reste.length) console.log('ton : ' + reste.length + ' texte(s) a verifier :\n  ' + reste.join('\n  '));
+/* controle : les scripts de la page doivent rester syntaxiquement corrects (une apostrophe non echappee dans un texte les casse) */
+(html.match(/<script(?![^>]*src)[^>]*>[\s\S]*?<\/script>/g) || []).forEach((b, i) => { try { new Function(b.replace(/^<script[^>]*>|<\/script>$/g, '')); } catch (e) { throw new Error('index.html : script ' + (i + 1) + ' invalide : ' + e.message); } });
 fs.mkdirSync(sortie, { recursive: true });
 fs.writeFileSync(path.join(sortie, 'index.html'), html);
 
