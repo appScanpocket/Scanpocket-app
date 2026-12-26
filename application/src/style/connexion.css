@@ -1,0 +1,8 @@
+/* Ecran de connexion : fond noir, carte centree, libelles poses sur la bordure des champs (comme l'application existante) */
+#app.verrou{background:#000;min-height:100vh;display:flex;justify-content:center;align-items:center}
+.carte{width:min(calc(100vw - 24px),616px);border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);color:var(--ink)}
+.carte .marque{font:700 34px/1 "Barlow Condensed",Barlow,system-ui,sans-serif;color:var(--ink)}
+.carte .row{margin-top:8px;flex-wrap:wrap}
+.carte label.cb{position:relative;display:block;margin:20px 0 0}.carte label.cb input{margin:0}
+.carte .flab{position:absolute;top:-9px;left:12px;background:var(--card);padding:0 6px;font-size:12px;font-weight:700;color:var(--ink);line-height:1.1;z-index:2}
+.carte .row .btn{flex:1 1 0}

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scanpocket 1.0 - Note de sécurité</title>
+<style>
+:root{--ink:#14213D;--line:#B9C2D3;--mute:#5B6678;--ok:#DDF4E4;--okb:#1b7f3b;--warn:#FFF1B8;--warnb:#C98A00;--bad:#FBDDDA;--badb:#B3261E;--clair:#EEF4FF;--clairb:#0b57d0}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:#EEF1F5}
+header{background:var(--ink);color:#fff;padding:22px 32px}
+header h1{margin:0 0 4px;font-size:24px}
+header p{margin:0;color:#c9d2e6}
+main{max-width:1000px;margin:0 auto;padding:20px 20px 60px}
+h2{margin:34px 0 8px;font-size:21px;border-bottom:2px solid var(--line);padding-bottom:4px}
+h3{margin:20px 0 6px;font-size:16px}
+p,li{max-width:85ch}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 18px;margin:14px 0}
+nav.toc ol{margin:6px 0;padding-left:22px;columns:2;column-gap:30px}
+nav.toc a{color:var(--clairb);text-decoration:none}
+.clair,.fait,.warn,.bad,.nv{border-radius:6px;padding:10px 14px;margin:10px 0}
+.clair{background:var(--clair);border-left:4px solid var(--clairb)}
+.fait{background:var(--ok);border-left:4px solid var(--okb)}
+.warn{background:var(--warn);border-left:4px solid var(--warnb)}
+.bad{background:var(--bad);border-left:4px solid var(--badb)}
+.nv{background:#fff;border:1px dashed var(--warnb);border-left:4px solid var(--warnb)}
+.t{display:block;font-weight:700;margin-bottom:2px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:8px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#E4E9F2}
+td.o{background:var(--ok)}
+td.a{background:var(--warn)}
+td.n{background:var(--bad)}
+code{background:#E7EBF2;border-radius:4px;padding:0 4px;font-size:13px}
+.src{color:var(--mute);font-size:13px}
+.conf{color:#9a5b00;font-weight:700}
+</style>
+<style media="print">
+body{background:#fff;font-size:10.5pt}
+header{background:#fff;color:#000;border-bottom:2px solid #000;padding:8px 0}
+header p{color:#333}
+main{max-width:none;padding:0}
+nav.toc ol{columns:1}
+table,.clair,.fait,.warn,.bad,.nv{page-break-inside:avoid}
+h2,h3{page-break-after:avoid}
+a{color:#000;text-decoration:none}
+</style></head><body>
+<header><h1>Scanpocket 1.0 - Note de sécurité</h1><p>Pour les relectrices et relecteurs - édition du 18/10/2026</p></header>
+<main>
+<p class="src">Cette note décrit comment l'application protège l'accès et les données, ce qui a été relu, les risques acceptés et ce qui n'est pas vérifié. Elle s'appuie sur le code de l'application, les règles de la base, le service d'e-mails et les notes de relecture du projet. Les noms, codes et chiffres sont fictifs. Elle ne contient ni clé, ni mot de passe, ni adresse de service. Ce qui n'a pas pu être vérifié est marqué <span class="conf">« non vérifié »</span>. Pour l'installation et l'exploitation, voir le Guide technique.</p>
+
+<nav class="toc"><b>Sommaire</b>
+<ol>
+<li><a href="#s1">Résumé</a></li>
+<li><a href="#s2">Modèle d'identité</a></li>
+<li><a href="#s3">Vérification d'adresse et mot de passe</a></li>
+<li><a href="#s4">Les règles de la base</a></li>
+<li><a href="#s5">Code.gs : accès anonyme et jeton</a></li>
+<li><a href="#s6">Séparation des environnements</a></li>
+<li><a href="#s7">Copie locale et marqueur du propriétaire</a></li>
+<li><a href="#s8">Données personnelles</a></li>
+<li><a href="#s9">Limites et risques acceptés</a></li>
+<li><a href="#s10">Ce qui n'est pas vérifié</a></li>
+<li><a href="#s11">Pistes avant la mise en production</a></li>
+</ol></nav>
+
+<h2 id="s1">1. Résumé</h2>
+<div class="clair"><b class="t">En une page</b>
+Scanpocket est une application de gestion de stock qui s'ouvre dans un navigateur. Il n'y a pas de serveur propre : les fichiers sont servis par GitHub Pages ; les données sont dans une base Firebase (Realtime Database) ; un petit service Google Apps Script envoie les e-mails et fait quelques opérations d'administration.
+<ul>
+<li><b>Accès sur invitation</b> : il faut un compte de connexion <i>et</i> une fiche active dans l'environnement, créée par un administrateur, avec au moins un rôle parmi huit.</li>
+<li><b>Adresse vérifiée exigée</b> : sans adresse vérifiée, la base refuse tout.</li>
+<li><b>Les règles de la base font foi</b> : l'écran masque ou grise des boutons, mais c'est la base qui refuse. Les droits sont donnés fiche par fiche.</li>
+<li><b>Journal figé</b> : une ligne du journal ne se modifie pas ; chaque ligne porte le <i>code</i> de son auteur, pas son adresse.</li>
+<li><b>Trois environnements</b> (DEV, TEST, PROD) dans une seule base, avec des personnes et des accès séparés.</li>
+<li><b>Service d'e-mails en accès anonyme</b> : n'importe qui peut lui parler, mais il refuse toute requête dont le jeton n'est pas valide et relit les rôles dans la base.</li>
+<li><b>Limites</b> : relecture faite en interne (une session de contrôle indépendante, mais pas une personne extérieure) ; pas d'essai de piratage ; certains comportements de Google ne sont pas prouvables par le code.</li>
+</ul></div>
+<div class="nv"><b class="t">Niveau de confiance</b>Les règles et le service d'e-mails ont été relus, testés sans réseau réel et essayés en DEV. Aucun audit extérieur, aucun test d'intrusion, aucun essai en TEST ni en PROD n'a eu lieu. Cette note ne dit donc pas « sûr », elle dit « relu et testé dans ces limites ».</div>
+
+<h2 id="s2">2. Modèle d'identité</h2>
+<p>Trois choses distinctes, qui vivent <b>sous chaque environnement</b> (<code>dev/</code>, <code>test/</code>, <code>prod/</code>) :</p>
+<table>
+<tr><th>Élément</th><th>Contenu</th><th>Qui lit</th><th>Qui écrit</th></tr>
+<tr><td><b>Personnes</b></td><td>Fiche par code : nom, rôles, clé d'adresse, état (actif ou retiré), date et auteur de la dernière écriture</td><td>Admin et SecurityOfficer lisent toutes les fiches ; chacun lit la sienne</td><td>Admin ; SecurityOfficer pour les fiches Opérateur, Inventaire, Lecteur</td></tr>
+<tr><td><b>Annuaire</b></td><td>Par code : alias affiché et état (actif, retiré, anonymisé)</td><td>Toute personne active (accès, adresse vérifiée)</td><td>Admin ; SecurityOfficer (mêmes limites)</td></tr>
+<tr><td><b>Accès</b></td><td>Pointeur : clé d'adresse vers code. Sa présence ouvre la porte.</td><td>Seulement la personne, sa propre clé</td><td>Admin ; SecurityOfficer (mêmes limites). Créé en dernier à la création d'une personne.</td></tr>
+</table>
+<ul>
+<li><b>Porte d'entrée unique</b> : connectée, adresse vérifiée, pointeur présent, fiche portant ma clé, état actif. Toute lecture et toute écriture en dépend, et le champ « auteur » de chaque écriture doit être mon code.</li>
+<li><b>Huit rôles</b> : superadmin (implique admin), admin, securityofficer, superuser, finance, inventaire, operateur, lecteur. Une fiche a au moins un rôle.</li>
+<li><b>Gestion des rôles</b> : l'Admin donne et retire tous les rôles, y compris superadmin. Personne ne se retire soi-même ; un Admin ne peut pas retirer son propre rôle admin. Il reste toujours au moins un Admin. Le SecurityOfficer ne gère que les rôles operateur, inventaire, lecteur, ne supprime aucune fiche et ne change ni ses rôles ni son état. Le superuser ne gère pas les personnes.</li>
+<li><b>Code de personne</b> : libre (lettres minuscules, chiffres, arobase, virgule, tiret bas, plus, tiret ; 1 à 150 caractères), proposé u001, u002... Il est figé et <b>jamais réattribué</b>, même après anonymisation.</li>
+<li><b>Création d'une personne</b> en écritures rejouables : fiche, annuaire, puis accès en dernier. Une interruption laisse un état que la même action reprend.</li>
+<li><b>États</b> : actif ; retiré (le pointeur est supprimé, ce qui coupe tout, fiche et annuaire restent, réversible) ; anonymisé (terminal : fiche et pointeur supprimés, l'annuaire garde « &lt;code&gt; - anonymise »).</li>
+<li><b>Aucun nœud d'audit</b> : seules la date et l'auteur de la dernière écriture restent dans la fiche. Les actes d'administration des personnes ne sont donc pas tracés dans un journal à part.</li>
+</ul>
+<div class="nv"><b class="t">État de vérification</b>Fait : relu par la session de contrôle (jalons sur l'identité, 0 bloquant) ; 274 cas de règles d'identité et 103 cas d'application sans réseau réel ; essais réels en DEV (création d'une personne, anonymisation, suppression d'un compte de connexion). Non vérifié : essai réel du retrait d'accès et de la réactivation ; essai réel du rôle SecurityOfficer ; essai de ces règles dans TEST et PROD ; comportement exact du moteur Firebase sur tous les cas (les tests utilisent un évaluateur écrit pour le projet).</div>
+
+<h2 id="s3">3. Vérification d'adresse et mot de passe</h2>
+<ol>
+<li>Un administrateur crée la fiche avec l'adresse de la personne.</li>
+<li>La personne appuie sur « Première fois : recevoir mon lien ». L'application demande de confirmer l'adresse (une faute de frappe enverrait le message à un tiers).</li>
+<li>L'application crée le compte de connexion avec un <b>mot de passe aléatoire</b> (24 octets du générateur cryptographique du navigateur), <b>jamais affiché, jamais gardé</b>, sans ouvrir de session.</li>
+<li>Elle demande à Firebase d'envoyer un e-mail de type <code>PASSWORD_RESET</code>. La personne ouvre le lien reçu et choisit elle-même son mot de passe ; cela vérifie aussi l'adresse.</li>
+<li>La personne se connecte. Tant que l'adresse n'est pas vérifiée, l'application n'interroge pas la base (un compte non vérifié ne lit rien) et les règles refusent de toute façon.</li>
+</ol>
+<ul>
+<li>La clé d'API web de Firebase est publique par conception. Elle est dans le code publié ; elle n'est pas un secret.</li>
+<li>Le jeton de session est passé dans l'adresse des requêtes à la base (paramètre <code>auth</code>), comme l'exige l'interface REST. Il est gardé dans le stockage local avec l'adresse ; aucun mot de passe n'est gardé.</li>
+</ul>
+<h3>Faiblesses connues de ce mode de connexion</h3>
+<ul>
+<li><b>Création de compte ouverte</b> : l'appel de création de compte est accessible à tous (clé publique). Quelqu'un peut créer, pour l'adresse d'une autre personne, un compte avec <i>son</i> mot de passe avant elle. Ce compte reste <b>non vérifié</b>, donc sans accès. La personne invitée verra « le compte existe déjà » et devra passer par « Mot de passe oublié ». Cela est sûr seulement si terminer le lien de réinitialisation invalide les sessions de l'intrus : <span class="conf">non vérifié</span> (comportement de Google).</li>
+<li><b>Découverte d'adresses</b> : le message « le compte existe déjà » permet de savoir si une adresse a un compte.</li>
+<li><b>Envois d'e-mails de réinitialisation à des tiers</b> : n'importe qui peut déclencher l'envoi d'un e-mail de réinitialisation à une adresse. La protection est celle de Firebase : <span class="conf">non vérifié</span>.</li>
+<li><b>Politique de mot de passe</b> : l'application n'impose pas de règle propre ; elle suit celle de Firebase. <span class="conf">non vérifié</span>.</li>
+<li><b>Pas d'authentification à deux facteurs.</b></li>
+</ul>
+<div class="nv"><b class="t">État de vérification</b>Fait : mot de passe aléatoire, aucune session ouverte à la création, aucune lecture de la base par un compte non vérifié : relu et testé sans réseau réel ; parcours complet essayé en DEV réel. Non vérifié : les trois points marqués ci-dessus, qui dépendent de Google.</div>
+
+<h2 id="s4">4. Les règles de la base</h2>
+<ul>
+<li><b>Refus par défaut</b> : la racine est fermée ; seuls les nœuds sous <code>dev</code>, <code>test</code> et <code>prod</code> s'ouvrent, et seulement après la porte d'entrée.</li>
+<li><b>Droits par fiche</b> : on écrit une fiche à la fois, jamais un nœud entier. Les conditions portent sur la nouvelle valeur. Seul le SuperAdmin supprime un nœud entier.</li>
+<li><b>Champs listés</b> : un champ non prévu est refusé. Exception : la fiche d'un article est « ouverte » (les champs du stock ne sont pas tous vérifiés ; seuls la date, l'auteur, le créateur et l'auteur de mise à la corbeille le sont). Un utilisateur qui a le droit d'écrire des articles peut donc y mettre des champs supplémentaires.</li>
+<li><b>Journal figé</b> : une ligne s'écrit une fois ; ensuite seul son auteur peut la renvoyer à l'identique. Le type de ligne détermine les rôles autorisés et le signe de la variation. Une réception exige une demande approuvée.</li>
+<li><b>Photos</b> : taille limitée (texte de 100 000 caractères au plus, miniature 15 000). Admin et SuperUser écrivent ou suppriment une photo.</li>
+<li><b>Journal des e-mails et compteurs</b> : aucun client ne les écrit ; seul le service d'e-mails (qui n'est pas arrêté par les règles) y accède. Les règles d'e-mails ne s'écrivent que par un Admin ; les destinataires y sont des codes, pas des adresses.</li>
+<li><b>Prix</b> : lisibles par Admin, SuperUser, Finance seulement.</li>
+<li><b>Coût d'évaluation</b> : le pire cas relevé dans le simulateur officiel est de 10 lectures par règle (modification d'une demande par un Opérateur), sans erreur de limite.</li>
+</ul>
+<div class="nv"><b class="t">État de vérification</b>
+<b>Fait</b> : relues par la session de contrôle (0 bloquant) ; tests sans réseau réel de chaque rôle dans chaque environnement ; test des tests (retrait de chaque condition) avec 0 survivante non justifiée ; simulateur officiel essayé pour l'identité et le pire cas du journal ; règles du dernier lot publiées dans la console par le responsable du projet.<br>
+<b>Non vérifié</b> : l'évaluateur de règles utilisé pour les tests n'est pas le moteur de Firebase ; le simulateur officiel n'a pas été utilisé pour tous les cas ; l'écriture groupée de plusieurs articles refusée <i>en entier</i> si un seul est invalide n'est pas prouvée sur la vraie base ; aucune relecture par une personne extérieure ; aucun essai de dépassement des limites de la formule gratuite.</div>
+
+<h2 id="s5">5. Code.gs : accès anonyme et jeton</h2>
+<p>Le service d'e-mails est déployé en « exécuté en tant que moi » (le compte propriétaire) et « accès : tout le monde ». Son adresse n'est pas secrète. La sécurité repose entièrement sur ce qu'il vérifie à chaque requête :</p>
+<ol>
+<li>L'environnement doit être <code>dev</code>, <code>test</code> ou <code>prod</code>.</li>
+<li>Le jeton doit avoir la forme d'un jeton signé (sinon refus sans appel externe).</li>
+<li>Google vérifie le jeton avec la clé du projet : un jeton d'un autre projet est refusé. Le compte ne doit pas être désactivé, l'adresse doit être vérifiée.</li>
+<li>La personne doit avoir une fiche active dans cet environnement. <b>Ses rôles sont relus dans la base</b>, jamais pris dans la requête.</li>
+<li>Le droit de l'action est contrôlé : Admin pour test, envoi planifié, déclencheur, nettoyage, diagnostic, suppression d'un compte de connexion ; SuperAdmin pour la restauration exacte et pour « tout supprimer » du journal des e-mails ; personne active, avec le rôle exigé par l'événement, pour notify.</li>
+<li>Le service ne lit et n'écrit que sous le nœud de l'environnement demandé. Il n'écrit jamais les personnes, l'annuaire, les accès ni les règles d'e-mails. Aucune adresse n'est renvoyée à l'application ni écrite dans la base ; les textes d'erreur sont nettoyés des adresses. Les textes venant des utilisateurs sont rendus inoffensifs avant d'entrer dans un e-mail (pas de lien, de balise ni de mise en forme).</li>
+</ol>
+<h3>Ce que cela implique</h3>
+<ul>
+<li>Le service écrit dans la base avec les droits du <b>compte propriétaire</b> : les règles ne s'appliquent pas à lui. Une erreur dans Code.gs ou la prise de contrôle du compte Google propriétaire donne accès à toute la base. Ce compte est la clé de voûte.</li>
+<li>Un cache de 120 secondes évite de revérifier un jeton déjà vu. Un compte retiré est tout de même refusé : les rôles sont relus dans la base à chaque requête.</li>
+<li>Protection du quota : au-delà de 1000 faux jetons en 10 minutes, un jeton inconnu est refusé sans appel à Google. Un attaquant pourrait donc empêcher, un moment, les personnes sans jeton en cache d'utiliser le service (refus, jamais ouverture). Risque accepté.</li>
+<li>Le déclencheur horaire est <b>unique</b> pour les trois environnements.</li>
+<li>La restauration n'est pas atomique : interrompue, elle laisse un état mélangé, signalé, à refaire avec le même fichier. Elle ne touche pas aux personnes.</li>
+<li>La suppression d'un compte de connexion est irréversible et refusée tant qu'une fiche ou un pointeur existe pour l'adresse dans l'un des trois environnements ; on ne peut pas supprimer son propre compte.</li>
+<li>Sept autorisations Google sont demandées, dont « Google Cloud (cloud-platform) », large. Elles sont nécessaires à l'état actuel du code.</li>
+</ul>
+<div class="nv"><b class="t">État de vérification</b>
+<b>Fait</b> : 297 vérifications avec des doublures des services Google ; relecture indépendante sans point bloquant ; essais réels en DEV (e-mail de test, journal, nettoyage, diagnostic d'autorisations, restauration, suppression de compte).<br>
+<b>Non vérifié</b> : comportement réel de l'accès anonyme face à un volume de requêtes malveillantes ; quotas réels de Google ; effet d'une suppression de compte sur un jeton déjà émis ; envois automatiques en réel ; aucune analyse de la sécurité de la plateforme Apps Script elle-même.</div>
+
+<h2 id="s6">6. Séparation des environnements</h2>
+<ul>
+<li>Une seule base, trois nœuds. Les règles, l'application et Code.gs préfixent toutes les adresses de la base par l'environnement ; un test vérifie que toute adresse de la base porte ce préfixe.</li>
+<li>Les personnes, l'annuaire et les accès sont séparés : un accès à DEV ne donne rien en PROD.</li>
+<li>Le compte de connexion (adresse et mot de passe) est <b>unique</b> pour les trois : un mot de passe volé vaut pour les trois comptes de connexion, mais pas pour l'accès aux données d'un environnement où la personne n'a pas de fiche.</li>
+<li>Une sauvegarde complète porte son environnement ; la restauration exacte refuse un fichier d'un autre environnement.</li>
+<li>Comme il n'y a qu'une base, une erreur d'administrateur dans la console (écrire à la mauvaise place) peut toucher PROD. Le nom de l'environnement est affiché dans l'application (barre colorée en DEV et TEST).</li>
+<li>Le code du site est public (GitHub Pages) ; il ne contient aucun secret. Sa publication est limitée par une liste blanche de fichiers.</li>
+</ul>
+<div class="nv"><b class="t">État de vérification</b>Fait : séparation testée sans réseau réel (règles et application) ; DEV utilisé en réel. Non vérifié : TEST et PROD en réel ; la publication de PROD ; aucune protection technique contre une écriture manuelle d'un administrateur de la console Firebase (ils contournent les règles par nature).</div>
+
+<h2 id="s7">7. Copie locale et marqueur du propriétaire</h2>
+<p>L'appareil garde une copie locale (articles, journal, modifications non envoyées, copies de sécurité, file d'e-mails), par environnement. Elle sert au mode hors ligne.</p>
+<table>
+<tr><th>Situation</th><th>Comportement</th></tr>
+<tr><td>Déconnexion volontaire</td><td>La copie et le marqueur sont effacés ; confirmation si des modifications ne sont pas envoyées.</td></tr>
+<tr><td>Session expirée (sans déconnexion)</td><td>La copie et le marqueur sont gardés (la même personne retrouve ses modifications).</td></tr>
+<tr><td>Autre personne qui se connecte</td><td>Le <b>marqueur</b> (le code du propriétaire, jamais l'adresse) diffère : avertissement. Aucun appel à la base tant que la personne n'a pas choisi « effacer et continuer » ou « annuler (se déconnecter) ». Une copie sans marqueur qui garde des modifications non envoyées est traitée de la même façon.</td></tr>
+<tr><td>Les prix</td><td>Purgés de la copie quand le rôle ne les voit pas.</td></tr>
+<tr><td>Lignes en attente d'une autre personne</td><td>Refusées par les règles (auteur différent) : elles ne peuvent pas être attribuées à la nouvelle personne.</td></tr>
+</table>
+<h3>Ce qui reste exposé</h3>
+<ul>
+<li>La copie locale n'est pas chiffrée. Quelqu'un qui a accès à l'appareil déverrouillé et au navigateur (outils de développement) peut la lire, ainsi que l'adresse et les jetons de session.</li>
+<li>Après une session expirée, la copie reste en clair sur l'appareil jusqu'à la prochaine déconnexion volontaire ou jusqu'à ce qu'une autre personne se connecte et choisisse d'effacer.</li>
+<li>Les données de l'appareil sont isolées de celles d'autres sites par le navigateur, mais le site partage son origine avec les autres pages du même compte GitHub Pages. Les noms de stockage de l'application sont préfixés et propres à l'application pour éviter les collisions. Un autre site de la même origine pourrait lire ces données : <span class="conf">non vérifié</span> (dépend des autres pages publiées sous cette origine).</li>
+</ul>
+<div class="nv"><b class="t">État de vérification</b>Fait : marqueur écrit et testé sans réseau réel (même personne, autre personne, effacer, annuler, copie sans marqueur) ; relu. Non vérifié : essai réel à deux personnes sur un même téléphone ; comportement des navigateurs qui vident eux-mêmes le stockage.</div>
+
+<h2 id="s8">8. Données personnelles</h2>
+<table>
+<tr><th>Donnée</th><th>Où</th><th>Remarques</th></tr>
+<tr><td>Adresse e-mail</td><td>Compte de connexion (Firebase Authentication) ; clé du pointeur d'accès et champ « clé » de la fiche (adresse avec les points remplacés par des virgules) ; copie locale de l'appareil (session)</td><td>Disparaît de la base à la suppression de la personne (anonymisation). Le compte de connexion est supprimé en même temps si la personne n'a plus de fiche dans aucun environnement (ou à part, par une action Admin). Jamais écrite dans le journal des mouvements ni dans le journal des e-mails.</td></tr>
+<tr><td>Nom</td><td>Fiche de la personne</td><td>Supprimé à l'anonymisation.</td></tr>
+<tr><td>Première et dernière connexion</td><td>Nœud <code>connexions</code> sous l'environnement, par code, avec l'heure du serveur</td><td>Visibles dans la fiche de la personne, jamais dans la liste ; ce n'est pas une preuve de présence. Supprimées avec la personne ; non touchées par la restauration exacte.</td></tr>
+<tr><td>Code et alias</td><td>Fiche, annuaire, et auteur de chaque ligne du journal</td><td>Le code reste dans le journal. Après anonymisation, l'annuaire garde « &lt;code&gt; - anonymise ». Le lien entre le code et la personne n'existe plus. Le code est libre : s'il a été choisi comme une adresse ou un nom, il reste visible (risque connu, accepté).</td></tr>
+<tr><td>Actions de la personne</td><td>Journal des mouvements (code, date, quantité, motif libre)</td><td>Figé : ne se modifie ni ne se supprime ligne par ligne. Un motif libre peut contenir un nom si l'utilisateur l'écrit.</td></tr>
+<tr><td>Envois d'e-mails</td><td>Journal des e-mails, côté base</td><td>Contient des codes, pas d'adresses. Conservation réglable ; au moins 30 jours pour un nettoyage, « tout supprimer » réservé au SuperAdmin.</td></tr>
+<tr><td>Sauvegarde complète</td><td>Fichier ZIP sur le poste de l'Admin</td><td>Sans les personnes, l'annuaire, les accès ; contient articles, journal (codes d'auteurs), prix, inventaires. À ranger dans un endroit protégé.</td></tr>
+<tr><td>Prix</td><td>Base</td><td>Lisibles par Admin, SuperUser, Finance.</td></tr>
+</table>
+<ul>
+<li>Pas de donnée de client, pas de donnée sensible au sens courant : l'application suit des articles. Les seules données de personnes sont celles ci-dessus.</li>
+<li><b>Droit à l'effacement</b> : « Supprimer cette personne » dans chaque environnement où elle a une fiche ; le compte de connexion est supprimé automatiquement avec la dernière fiche. Le journal garde le code seul.</li>
+<li><b>Sous-traitants</b> : Google (Firebase, Apps Script, messagerie), GitHub (hébergement du code public). La base est dans la région de Belgique. L'emplacement du traitement des comptes de connexion n'est <span class="conf">pas vérifié</span> pour cette note. Aucun contrat ni registre de traitements n'est inclus ici : <span class="conf">non vérifié</span> (hors du périmètre du code).</li>
+<li>Les e-mails sont envoyés depuis le compte Google propriétaire : leur contenu (nom de l'article, quantités, code de l'auteur) passe par la messagerie Google.</li>
+</ul>
+<div class="nv"><b class="t">État de vérification</b>Fait : l'absence d'adresse dans le journal des mouvements, dans les règles d'e-mails et dans les réponses de Code.gs est contrôlée par relecture et par des tests. Non vérifié : analyse juridique (durées de conservation, base légale, information des personnes) ; localisation exacte des comptes de connexion ; contenu libre saisi par les utilisateurs.</div>
+
+<h2 id="s9">9. Limites et risques acceptés</h2>
+<table>
+<tr><th>Risque</th><th>Statut</th><th>Remarque</th></tr>
+<tr><td>Un Admin peut s'attribuer le rôle SuperAdmin</td><td class="a">Accepté</td><td>Les protections « SuperAdmin » (restauration exacte, suppression complète) sont donc nominales. Le code de confirmation évite les erreurs de clic ; il n'est pas secret et ne protège pas contre un Admin malveillant. La protection réelle est le choix des personnes qui ont le rôle Admin.</td></tr>
+<tr><td>Code de confirmation vérifié seulement sur l'appareil (calculé à partir de l'heure et du jour, règle lisible dans le code public)</td><td class="a">À étudier (non décidé)</td><td>Quelqu'un qui appelle la base directement avec le rôle requis le contourne. Pistes : un vrai mot de passe de confirmation vérifié côté serveur, ou réserver l'attribution du rôle SuperAdmin aux SuperAdmin.</td></tr>
+<tr><td>Coupure temporaire du service d'e-mails par de faux jetons</td><td class="a">Accepté</td><td>Au-delà du seuil, refus sûr. Le service protège son quota, pas sa disponibilité.</td></tr>
+<tr><td>Déclencheur horaire unique pour les trois environnements</td><td class="a">Accepté</td><td>Un Admin de DEV peut l'arrêter pour PROD.</td></tr>
+<tr><td>Code de personne libre (peut être une adresse ou un nom)</td><td class="a">Accepté</td><td>Reste dans le journal et dans l'annuaire après anonymisation.</td></tr>
+<tr><td>Plus de trace d'e-mail « personne anonymisée » ; pas de nœud d'audit</td><td class="a">Accepté</td><td>Seuls la date et l'auteur de la dernière écriture d'une fiche sont conservés.</td></tr>
+<tr><td>Journal des e-mails : au moins 30 jours</td><td class="a">Accepté</td><td>« Tout supprimer » possible, réservé au SuperAdmin, avec une ligne de trace.</td></tr>
+<tr><td>Création de compte ouverte, découverte d'adresses, envoi de réinitialisations à des tiers</td><td class="a">Connu, inhérent au mode de connexion</td><td>Le compte créé par un tiers reste sans accès. Points dépendant de Google non vérifiés.</td></tr>
+<tr><td>Copie locale non chiffrée</td><td class="a">Connu</td><td>Atténué par le marqueur du propriétaire et l'effacement à la déconnexion volontaire.</td></tr>
+<tr><td>Fiche d'article ouverte (champs non tous vérifiés)</td><td class="a">Connu</td><td>Seuls Admin et SuperUser écrivent des articles.</td></tr>
+<tr><td>Le compte propriétaire Google contourne les règles</td><td class="n">Risque structurel</td><td>Sa protection (mot de passe fort, double vérification chez Google) est hors de l'application.</td></tr>
+<tr><td>Une seule base pour DEV, TEST, PROD</td><td class="a">Décidé</td><td>Une erreur manuelle dans la console peut toucher PROD.</td></tr>
+<tr><td>Restauration exacte non atomique</td><td class="a">Connu</td><td>Interruption signalée ; se refait avec le même fichier.</td></tr>
+<tr><td>Pas de sauvegarde automatique côté fournisseur</td><td class="a">Connu</td><td>Sauvegarde complète à faire à la main, rappelée après 7 jours.</td></tr>
+<tr><td>Pas de politique de sécurité de contenu (CSP) dans la page ; pas d'authentification à deux facteurs</td><td class="a">Constaté</td><td>Les textes venant de la base sont échappés avant affichage (relu) ; aucune analyse automatique du code.</td></tr>
+<tr><td>Jeton passé dans l'adresse des requêtes à la base</td><td class="a">Inhérent à l'interface REST</td><td>Transport chiffré (HTTPS). Non vérifié : journaux des intermédiaires.</td></tr>
+</table>
+
+<h2 id="s10">10. Ce qui n'est pas vérifié</h2>
+<div class="nv"><b class="t">Liste</b>
+<ul>
+<li>Aucun audit extérieur, aucun test d'intrusion, aucune analyse automatique des vulnérabilités du code.</li>
+<li>Les règles sont testées par un évaluateur écrit pour le projet, pas par le moteur de Firebase.</li>
+<li>L'écriture groupée de plusieurs articles (tout ou rien) n'est pas prouvée sur la vraie base.</li>
+<li>Le comportement de Google : validité d'un jeton après suppression de compte, invalidation des sessions d'un intrus, limites d'envoi de réinitialisations, politique de mot de passe, localisation des comptes.</li>
+<li>Les envois d'e-mails automatiques, le déclencheur et le quota en réel.</li>
+<li>TEST et PROD en réel ; un essai de chaque rôle en réel.</li>
+<li>Appareils partagés réels (deux personnes, même téléphone).</li>
+<li>Conformité juridique (données personnelles).</li>
+<li>La sécurité du compte Google propriétaire et du compte GitHub (hors application).</li>
+</ul></div>
+
+<h2 id="s11">11. Pistes avant la mise en production</h2>
+<ol>
+<li>Faire relire cette note, les règles et Code.gs par une personne extérieure à l'équipe.</li>
+<li>Faire le test réel de l'écriture groupée refusée en entier (en DEV).</li>
+<li>Vérifier avec une adresse de test que terminer le lien de réinitialisation invalide les sessions d'un intrus.</li>
+<li>Activer la double vérification sur le compte Google propriétaire et sur le compte GitHub.</li>
+<li>Essayer chaque rôle et le parcours complet en TEST avant d'ouvrir PROD.</li>
+<li>Faire une sauvegarde complète avant toute opération importante et ranger les fichiers de façon protégée.</li>
+</ol>
+</main></body></html>

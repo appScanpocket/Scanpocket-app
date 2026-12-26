@@ -1,0 +1,14 @@
+Bibliotheques tierces embarquees (copiees UNE FOIS, jamais rechargees depuis Internet)
+
+html5-qrcode 2.3.8 (scan des codes-barres et QR par la camera)
+  fichier   : html5-qrcode.min.js (fichier minifie officiel, tel quel, non modifie)
+  source    : https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js
+  projet    : https://github.com/mebjas/html5-qrcode  (licence Apache-2.0, voir LICENSE-html5-qrcode-Apache-2.0.txt)
+  copie le  : 16/10/2026
+  taille    : 375364 octets
+  empreinte : sha512-r6rDA7W6ZeQhvl8S7yRVQUKVHdexq+GAlNkNNqVC7YyIV+NwqCTJe2hDWCiffTyRNOeGEzRRJ9ifvRm/HCzGYg==
+              (identique a l'empreinte SRI publiee par cdnjs pour cette version : api.cdnjs.com/libraries/html5-qrcode/2.3.8)
+
+Verifier : openssl dgst -sha512 -binary html5-qrcode.min.js | openssl base64 -A
+Le fichier est inclus DANS EnvDev\index.html par l'assembleur (index.src.html : <!--@include vendor/html5-qrcode.min.js-->).
+Pour changer de version : remplacer le fichier, mettre ce texte a jour, relancer les lots.

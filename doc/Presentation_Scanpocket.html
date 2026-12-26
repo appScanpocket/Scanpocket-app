@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scanpocket 1.0 - Présentation</title>
+<style>
+:root{--ink:#14213D;--jaune:#FFC300;--clair:#EEF1F5;--mute:#5B6678;--line:#B9C2D3}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{margin:0;font:20px/1.5 system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--clair)}
+section.d{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:6vh 8vw;border-bottom:1px solid var(--line);position:relative}
+section.d h2{font-size:clamp(28px,4.2vw,48px);margin:0 0 .4em;line-height:1.15}
+section.d h2::after{content:"";display:block;width:70px;height:6px;background:var(--jaune);margin-top:.3em;border-radius:3px}
+section.d p,section.d li{font-size:clamp(18px,2.2vw,26px);max-width:34em}
+section.d ul{padding-left:1.1em;margin:.4em 0}
+section.d li{margin:.35em 0}
+section.titre{background:var(--ink);color:#fff}
+section.titre h1{font-size:clamp(40px,7vw,84px);margin:0 0 .2em}
+section.titre p{color:#cfd6e6;font-size:clamp(20px,2.6vw,30px)}
+section.titre .petit{font-size:16px;color:#9fb0d0;margin-top:2em}
+section.fin{background:var(--ink);color:#fff}
+section.fin h2{color:#fff}
+section.fin p,section.fin li{color:#e4e9f4}
+.gros{font-size:clamp(22px,3vw,34px);font-weight:700}
+.cartes{display:flex;flex-wrap:wrap;gap:14px;margin-top:.8em}
+.carte{background:#fff;border:1px solid var(--line);border-left:6px solid var(--jaune);border-radius:10px;padding:10px 16px;min-width:200px;flex:1 1 200px;max-width:320px}
+.carte b{display:block;font-size:clamp(17px,2vw,22px)}
+.carte span{font-size:clamp(15px,1.7vw,19px);color:var(--mute)}
+.etapes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:.8em}
+.etape{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 20px;font-weight:700;font-size:clamp(16px,2vw,22px)}
+.fleche{font-size:28px;color:var(--mute)}
+.env{display:flex;gap:14px;flex-wrap:wrap;margin-top:.8em}
+.env div{flex:1 1 180px;max-width:260px;border-radius:12px;padding:14px 18px;color:#fff;font-size:clamp(16px,1.9vw,21px)}
+.env b{display:block;font-size:clamp(22px,2.6vw,30px)}
+.vert{background:#1b7f3b}.orange{background:#C9640A}.violet{background:#6D28D9}.bleu{background:#14213D}
+.ok{color:#1b7f3b;font-weight:700}
+.nv{color:#9a5b00;font-weight:700}
+.num{position:absolute;right:3vw;bottom:2vh;color:var(--mute);font-size:15px}
+section.titre .num,section.fin .num{color:#9fb0d0}
+.aide{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);background:rgba(20,33,61,.88);color:#fff;font-size:13px;padding:3px 12px;border-radius:999px;pointer-events:none}
+</style>
+<style media="print">
+html{scroll-snap-type:none}
+body{background:#fff;font-size:14pt}
+section.d{min-height:0;height:auto;page-break-after:always;border:0;padding:18mm 14mm}
+section.titre,section.fin{background:#fff;color:#000}
+section.titre p,section.fin p,section.fin li,section.fin h2{color:#000}
+.aide,.num{display:none}
+.env div{color:#000;border:2px solid #000;background:#fff}
+</style></head><body>
+
+<section class="d titre" id="d1">
+<h1>Scanpocket</h1>
+<p class="gros">Votre stock, dans votre poche.</p>
+<p>Suivre des articles, des quantités et des demandes, avec un téléphone ou un ordinateur. Version 1.0.</p>
+<p class="petit">Présentation courte - navigation : flèches, barre d'espace ou défilement</p>
+<span class="num">1</span></section>
+
+<section class="d" id="d2">
+<h2>À quoi ça sert ?</h2>
+<p>À savoir <b>ce qu'on a</b>, <b>où c'est</b> et <b>ce qu'il faut commander</b>.</p>
+<ul>
+<li>Un article, un code-barres, une quantité.</li>
+<li>Tout le monde voit le même stock.</li>
+<li>Rien à installer : on ouvre un site.</li>
+</ul>
+<span class="num">2</span></section>
+
+<section class="d" id="d3">
+<h2>Un article en un geste</h2>
+<p>On scanne le code-barres avec la caméra, ou on le tape. La fiche de l'article s'ouvre tout de suite.</p>
+<div class="cartes">
+<div class="carte"><b>Scanner</b><span>caméra du téléphone ou lecteur</span></div>
+<div class="carte"><b>Chercher</b><span>par nom, code ou emplacement</span></div>
+<div class="carte"><b>Filtrer</b><span>à commander, périmé, à compter</span></div>
+</div>
+<span class="num">3</span></section>
+
+<section class="d" id="d4">
+<h2>Le stock bouge, l'histoire reste</h2>
+<p>Chaque entrée, chaque sortie, chaque comptage est écrit dans un journal : <b>qui</b>, <b>quand</b>, <b>combien</b>.</p>
+<ul>
+<li>On ne réécrit pas le passé.</li>
+<li>Pour corriger une erreur, on ajoute un nouveau mouvement.</li>
+<li>Le journal montre le nom court de la personne, jamais son adresse.</li>
+</ul>
+<span class="num">4</span></section>
+
+<section class="d" id="d5">
+<h2>Demander, approuver, recevoir</h2>
+<p>Un article manque : on le demande. Une personne autorisée décide. La marchandise arrive : on la reçoit, en une fois ou en plusieurs.</p>
+<div class="etapes"><span class="etape">Demande</span><span class="fleche">&rarr;</span><span class="etape">Approbation</span><span class="fleche">&rarr;</span><span class="etape">Réception</span></div>
+<p>Le stock se met à jour à la réception.</p>
+<span class="num">5</span></section>
+
+<section class="d" id="d6">
+<h2>Compter ensemble</h2>
+<p>Un inventaire se partage entre plusieurs personnes. Chacun compte ses articles ; l'avancement est commun.</p>
+<ul>
+<li>Comptage « à l'aveugle » : le compteur ne voit pas le stock attendu.</li>
+<li>Un écart toléré évite les messages inutiles.</li>
+<li>Un rapport montre ce qui n'est pas compté ou ce qui diffère.</li>
+</ul>
+<span class="num">6</span></section>
+
+<section class="d" id="d7">
+<h2>Des e-mails qui préviennent</h2>
+<p>Une demande arrive, une décision est prise, un article passe sous son seuil : les bonnes personnes reçoivent un message.</p>
+<ul>
+<li>Chaque événement se règle : qui reçoit, avec quel texte.</li>
+<li>Des rapports peuvent partir à heure fixe.</li>
+</ul>
+<span class="num">7</span></section>
+
+<section class="d" id="d8">
+<h2>Même sans réseau</h2>
+<p>Dans un entrepôt ou une cave, le réseau manque parfois. L'application continue : les saisies attendent sur l'appareil et partent dès que le réseau revient.</p>
+<p>Un indicateur en haut de l'écran dit où l'on en est.</p>
+<span class="num">8</span></section>
+
+<section class="d" id="d9">
+<h2>Chacun son rôle</h2>
+<p>Huit rôles, du simple lecteur à l'administrateur. Chacun ne voit et ne fait que ce qui le concerne.</p>
+<div class="cartes">
+<div class="carte"><b>Lecteur</b><span>consulte</span></div>
+<div class="carte"><b>Opérateur</b><span>entrées, sorties, demandes</span></div>
+<div class="carte"><b>Inventaire</b><span>compte les articles</span></div>
+<div class="carte"><b>SuperUser</b><span>articles, photos, décisions</span></div>
+<div class="carte"><b>Finance</b><span>prix et valeur du stock</span></div>
+<div class="carte"><b>Admin</b><span>personnes, réglages, sauvegardes</span></div>
+</div>
+<p>Et deux rôles de sécurité : SecurityOfficer et SuperAdmin.</p>
+<span class="num">9</span></section>
+
+<section class="d" id="d10">
+<h2>Une première connexion simple</h2>
+<ul>
+<li>Un administrateur ajoute votre adresse.</li>
+<li>Vous demandez votre lien et vous recevez un e-mail (regardez aussi les indésirables).</li>
+<li>Vous choisissez <b>vous-même</b> votre mot de passe. Personne d'autre ne le connaît.</li>
+</ul>
+<span class="num">10</span></section>
+
+<section class="d" id="d11">
+<h2>Vos données sont protégées</h2>
+<ul>
+<li>Il faut une adresse vérifiée et une invitation.</li>
+<li>La base elle-même refuse ce que votre rôle ne permet pas.</li>
+<li>Le journal ne se modifie pas.</li>
+<li>Quand une personne part, on peut effacer le lien entre elle et son code.</li>
+</ul>
+<span class="num">11</span></section>
+
+<section class="d" id="d12">
+<h2>Sauvegarder, restaurer</h2>
+<p>Un administrateur peut enregistrer une <b>sauvegarde complète</b> dans un seul fichier. L'application rappelle d'en faire une chaque semaine.</p>
+<p>En cas de gros problème, la <b>restauration exacte</b> remet l'état de ce jour-là. Elle est réservée au SuperAdmin et demande un code de confirmation.</p>
+<span class="num">12</span></section>
+
+<section class="d" id="d13">
+<h2>Trois espaces, pas de mélange</h2>
+<div class="env">
+<div class="violet"><b>DEV</b>pour essayer les nouveautés</div>
+<div class="orange"><b>TEST</b>pour vérifier avant la mise en service</div>
+<div class="bleu"><b>PROD</b>le travail réel</div>
+</div>
+<p>Chaque espace a ses données et ses personnes. On reconnaît DEV et TEST à une barre colorée et à une icône différente.</p>
+<span class="num">13</span></section>
+
+<section class="d" id="d14">
+<h2>Où en est-on ?</h2>
+<ul>
+<li><span class="ok">Fait :</span> l'espace DEV est en ligne et utilisé : connexion, articles, import, demandes et réceptions, e-mails de test, sauvegarde et restauration, gestion des personnes.</li>
+<li><span class="nv">Pas encore vérifié :</span> essais complets sur téléphone avec le scanner, inventaires et photos en conditions réelles, e-mails automatiques.</li>
+<li><span class="nv">À venir :</span> mise en ligne de TEST puis de PROD.</li>
+</ul>
+<span class="num">14</span></section>
+
+<section class="d fin" id="d15">
+<h2>Merci</h2>
+<p>Pour aller plus loin : le mode d'emploi (utilisateurs et administrateurs), le guide technique et la note de sécurité.</p>
+<p>Questions ?</p>
+<span class="num">15</span></section>
+
+<div class="aide">Flèches ou espace : diapositive suivante / précédente</div>
+<script>
+(function(){
+  var s=[].slice.call(document.querySelectorAll('section.d'));
+  function courante(){var y=window.scrollY+window.innerHeight/3,i=0;for(var k=0;k<s.length;k++){if(s[k].offsetTop<=y)i=k;}return i;}
+  function aller(i){if(i<0)i=0;if(i>s.length-1)i=s.length-1;s[i].scrollIntoView({behavior:'smooth',block:'start'});}
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();aller(courante()+1);}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();aller(courante()-1);}
+    else if(k==='Home'){e.preventDefault();aller(0);}
+    else if(k==='End'){e.preventDefault();aller(s.length-1);}
+  });
+})();
+</script>
+</body></html>

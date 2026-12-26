@@ -1,0 +1,18 @@
+/* Ecrans de demande : listes, statuts, etapes (reprise de l'application existante) */
+#rl,#cdl,#adl,#ul{list-style:none;margin:0;padding:0}
+#rl li,#cdl li,#adl li,#ul li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+#cdl li.empty,#rl li.empty,#ul li.empty{display:block;text-align:center;color:var(--mute);cursor:default;border-style:dashed}
+/* liste des personnes : pastille ronde + mot (Actif / Retire), la ligne d'une personne retiree est grisee. Classe « etatp » : « .pastille » existe deja (le point rouge de l'alerte d'accueil, alerte.css) et ecrasait ces regles */
+.etatp{display:inline-block;padding:4px 10px;border-radius:999px;font:700 13px Barlow,system-ui,sans-serif;white-space:nowrap}
+.etatp::before{content:"\25CF";margin-right:5px}
+.etatp.ok{background:#DFF3E3;color:#14532D}
+.etatp.off{background:#E3E6EC;color:#3A4357}
+#ul li.ret{background:transparent;opacity:.75}#ul li.ret b{font-weight:600;color:var(--mute)}
+#cdl li,#adl li{cursor:default}
+.rfl{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+.rqst{font-weight:700}.rqst.attente{color:#8a6a00}.rqst.approuvee,.rqst.partielle{color:#b45309}.rqst.refusee{color:#D64545}.rqst.recue{color:#2E7D32}.rqst.cloturee{color:var(--mute)}
+.btn.rwide{width:100%;margin:4px 0 6px;min-height:40px}
+.fl.ro{border:2px solid #FFC300;background:#fff7d6;border-radius:10px;padding:12px 11px 9px}.fl.ro .flab{background:#fff7d6}
+.snap{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.snap small{display:block;color:var(--mute)}
+.pasq{display:flex;gap:6px;align-items:center}.pasq .btn{width:36px;min-height:36px;padding:0}.pasq span{min-width:34px;text-align:center;font-weight:700}
+.dact .sub{margin:0;color:var(--mute);font-size:14px}

@@ -1,0 +1,605 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "$env": {
+      "acces": {
+        "$cle": {
+          ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && auth.token.email.toLowerCase().replace('.', ',') == $cle",
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('securityofficer').val() == true) && ((!data.exists() && root.child($env).child('personnes').child(newData.val()).child('cle').val() == $cle && root.child($env).child('personnes').child(newData.val()).child('etat').val() == 'actif' && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || (root.child($env).child('personnes').child(newData.val()).child('roles').child('admin').val() != true && root.child($env).child('personnes').child(newData.val()).child('roles').child('securityofficer').val() != true && root.child($env).child('personnes').child(newData.val()).child('roles').child('superuser').val() != true && root.child($env).child('personnes').child(newData.val()).child('roles').child('finance').val() != true))) || (data.val() == newData.val()) || (!newData.exists() && $cle != auth.token.email.toLowerCase().replace('.', ',') && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || (root.child($env).child('personnes').child(data.val()).child('roles').child('admin').val() != true && root.child($env).child('personnes').child(data.val()).child('roles').child('securityofficer').val() != true && root.child($env).child('personnes').child(data.val()).child('roles').child('superuser').val() != true && root.child($env).child('personnes').child(data.val()).child('roles').child('finance').val() != true))))"
+        }
+      },
+      "annuaire": {
+        ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif'",
+        "$code": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('securityofficer').val() == true) && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || (root.child($env).child('personnes').child($code).child('roles').child('admin').val() != true && root.child($env).child('personnes').child($code).child('roles').child('securityofficer').val() != true && root.child($env).child('personnes').child($code).child('roles').child('superuser').val() != true && root.child($env).child('personnes').child($code).child('roles').child('finance').val() != true)) && (data.child('etat').val() != 'anonymise' || newData.child('etat').val() == 'anonymise') && (newData.child('etat').val() == 'anonymise' ? (data.exists() && !root.child($env).child('personnes').child($code).child('cle').exists() && newData.child('alias').val() == $code + ' - anonymise') : (root.child($env).child('personnes').child($code).child('etat').exists() && root.child($env).child('personnes').child($code).child('etat').val() == newData.child('etat').val() && newData.child('alias').val().length > 0 && newData.child('alias').val().length <= 40))",
+          "alias": {
+            ".validate": true
+          },
+          "etat": {
+            ".validate": true
+          },
+          "$autre": {
+            ".validate": false
+          }
+        }
+      },
+      "personnes": {
+        ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('securityofficer').val() == true)",
+        "$code": {
+          ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val() == $code)",
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('securityofficer').val() == true) && $code.matches(/^[a-z0-9@,_+-]{1,150}$/) && ((!newData.exists() && !(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val() == $code) && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true) || (newData.hasChildren(['nom', 'roles', 'cle', 'etat', 't', 'by']) && newData.child('roles').hasChildren() && (!newData.child('roles').child('superadmin').exists() || newData.child('roles').child('admin').val() == true) && newData.child('by').val() == root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val() && ((!data.exists() && !root.child($env).child('annuaire').child($code).child('etat').exists() && newData.child('etat').val() == 'actif' && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || (newData.child('roles').child('admin').val() != true && newData.child('roles').child('securityofficer').val() != true && newData.child('roles').child('superuser').val() != true && newData.child('roles').child('finance').val() != true)) && !root.child($env).child('acces').child(newData.child('cle').val()).exists()) || (newData.child('cle').val() == data.child('cle').val() && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true ? (!(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val() == $code) || (newData.child('roles').child('admin').val() == true && newData.child('etat').val() == 'actif')) : ((root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val() == $code) ? (newData.child('roles').child('admin').val() == data.child('roles').child('admin').val() && newData.child('roles').child('securityofficer').val() == data.child('roles').child('securityofficer').val() && newData.child('roles').child('superuser').val() == data.child('roles').child('superuser').val() && newData.child('roles').child('finance').val() == data.child('roles').child('finance').val() && newData.child('roles').child('inventaire').val() == data.child('roles').child('inventaire').val() && newData.child('roles').child('operateur').val() == data.child('roles').child('operateur').val() && newData.child('roles').child('lecteur').val() == data.child('roles').child('lecteur').val() && newData.child('etat').val() == data.child('etat').val()) : (data.child('roles').child('admin').val() != true && data.child('roles').child('securityofficer').val() != true && data.child('roles').child('superuser').val() != true && data.child('roles').child('finance').val() != true && newData.child('roles').child('admin').val() != true && newData.child('roles').child('securityofficer').val() != true && newData.child('roles').child('superuser').val() != true && newData.child('roles').child('finance').val() != true)))))))",
+          "nom": {
+            ".validate": "newData.val().length > 0 && newData.val().length <= 80"
+          },
+          "cle": {
+            ".validate": "newData.val().matches(/^[a-z0-9@,_+-]{1,768}$/)"
+          },
+          "etat": {
+            ".validate": "newData.val() == 'actif' || newData.val() == 'retire'"
+          },
+          "t": {
+            ".validate": "newData.isNumber()"
+          },
+          "by": {
+            ".validate": true
+          },
+          "roles": {
+            "$r": {
+              ".validate": "newData.val() == true && ($r == 'superadmin' || $r == 'admin' || $r == 'securityofficer' || $r == 'superuser' || $r == 'finance' || $r == 'inventaire' || $r == 'operateur' || $r == 'lecteur')"
+            }
+          },
+          "$autre": {
+            ".validate": false
+          }
+        }
+      },
+      "magasins": {
+        ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif'",
+        ".write": "!newData.exists() && ($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superadmin').val() == true",
+        "$m": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true && newData.child('n').val().length > 0 && newData.child('n').val().length <= 80 && newData.child('t').isNumber() && newData.child('by').val() == root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val() && (!newData.child('del').exists() || newData.child('del').val() == true)",
+          "n": {
+            ".validate": true
+          },
+          "t": {
+            ".validate": true
+          },
+          "by": {
+            ".validate": true
+          },
+          "del": {
+            ".validate": true
+          },
+          "$autre": {
+            ".validate": false
+          }
+        }
+      },
+      "reglages": {
+        ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif'",
+        "peremption": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true && newData.child('jours').isNumber() && newData.child('jours').val() >= 1 && newData.child('jours').val() <= 365 && newData.child('jours').val() % 1 == 0 && newData.child('t').isNumber() && newData.child('by').val() == root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()",
+          "jours": {
+            ".validate": true
+          },
+          "t": {
+            ".validate": true
+          },
+          "by": {
+            ".validate": true
+          },
+          "$autre": {
+            ".validate": false
+          }
+        },
+        "photos": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true && newData.child('on').isBoolean() && newData.child('t').isNumber() && newData.child('by').val() == root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()",
+          "on": {
+            ".validate": true
+          },
+          "t": {
+            ".validate": true
+          },
+          "by": {
+            ".validate": true
+          },
+          "$autre": {
+            ".validate": false
+          }
+        },
+        "$autre": {
+          ".validate": false
+        }
+      },
+      "meta": {
+        ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif'",
+        "purgeAt": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superadmin').val() == true && newData.isNumber()"
+        },
+        "derniereSauvegarde": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true && newData.child('t').isNumber() && newData.child('by').val() == root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()",
+          "t": {
+            ".validate": true
+          },
+          "by": {
+            ".validate": true
+          },
+          "$autre": {
+            ".validate": false
+          }
+        }
+      },
+      "images": {
+        ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif'",
+        ".write": "!newData.exists() && ($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superadmin').val() == true",
+        "$code": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true) && (!newData.exists() || (newData.child('d').val().length <= 100000 && (!newData.child('m').exists() || newData.child('m').val().length <= 15000) && newData.child('t').isNumber() && newData.child('by').val() == root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()))",
+          "d": {
+            ".validate": true
+          },
+          "m": {
+            ".validate": true
+          },
+          "t": {
+            ".validate": true
+          },
+          "by": {
+            ".validate": true
+          },
+          "$autre": {
+            ".validate": false
+          }
+        }
+      },
+      "ext": {
+        ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('securityofficer').val() == true)",
+        ".write": "!newData.exists() && ($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superadmin').val() == true",
+        "$id": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true) && !data.exists() && newData.child('t').isNumber() && newData.child('by').val() == root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val() && (newData.child('kind').val() == 'import' || newData.child('kind').val() == 'maj') && (!newData.child('note').exists() || newData.child('note').val().length <= 300) && (!newData.child('file').exists() || newData.child('file').val().length <= 150) && (!newData.child('n').exists() || newData.child('n').isNumber())",
+          "t": {
+            ".validate": true
+          },
+          "by": {
+            ".validate": true
+          },
+          "kind": {
+            ".validate": true
+          },
+          "note": {
+            ".validate": true
+          },
+          "file": {
+            ".validate": true
+          },
+          "n": {
+            ".validate": true
+          },
+          "$autre": {
+            ".validate": false
+          }
+        }
+      },
+      "items": {
+        ".indexOn": [
+          "s"
+        ],
+        ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif'",
+        ".write": "!newData.exists() && ($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superadmin').val() == true",
+        "$code": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true) && newData.child('t').isNumber() && newData.child('by').val() == root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val() && ((newData.child('cb').val() == '' && !data.child('cb').exists()) || newData.child('cb').val() == data.child('cb').val() || newData.child('cb').val() == root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()) && (!newData.child('db').exists() || newData.child('db').val() == data.child('db').val() || newData.child('db').val() == root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val())"
+        }
+      },
+      "prix": {
+        ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && ((root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true) || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('finance').val() == true)",
+        ".write": "!newData.exists() && ($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superadmin').val() == true",
+        "$code": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true) && newData.child('h').hasChildren() && newData.child('t').isNumber() && newData.child('by').val() == root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()",
+          "h": {
+            "$d": {
+              ".validate": "$d.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/) && newData.isNumber() && newData.val() >= 0 && newData.val() < 100000000"
+            }
+          },
+          "pv": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 100000000"
+          },
+          "tva": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "t": {
+            ".validate": true
+          },
+          "by": {
+            ".validate": true
+          },
+          "$autre": {
+            ".validate": false
+          }
+        }
+      },
+      "mouvements": {
+        ".indexOn": [
+          "code",
+          "s"
+        ],
+        ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif'",
+        ".write": "!newData.exists() && ($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superadmin').val() == true",
+        "$id": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (!newData.hasChild('s') || newData.child('s').isNumber()) && (!newData.hasChild('envoiFirebase_s') || newData.child('envoiFirebase_s').val().length <= 30) && (!newData.hasChild('dateAction_t') || newData.child('dateAction_t').val().length <= 30) && (!newData.hasChild('compte') || newData.child('compte').isNumber()) && (!newData.hasChild('attendu') || newData.child('attendu').isNumber()) && ((!data.exists() && newData.child('code').isString() && newData.child('delta').isNumber() && newData.child('t').isNumber() && newData.child('by').val() == root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val() && (!newData.hasChild('saisie') || newData.child('saisie').isNumber()) && (!newData.hasChild('note') || newData.child('note').val().length <= 500) && (!newData.hasChild('lg') || newData.child('lg').val().length <= 40) && ((newData.child('type').val() == 'entree' && newData.child('delta').val() > 0 && !$id.contains('~') && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('inventaire').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('operateur').val() == true)) || (newData.child('type').val() == 'sortie' && newData.child('delta').val() < 0 && !$id.contains('~') && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('inventaire').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('operateur').val() == true)) || (newData.child('type').val() == 'inventaire' && newData.child('saisie').isNumber() && !$id.contains('~') && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('inventaire').val() == true)) || (newData.child('type').val() == 'demande' && newData.child('delta').val() == 0 && newData.child('saisie').val() > 0 && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('inventaire').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('operateur').val() == true) && !$id.contains('~') && !newData.hasChild('demande')) || (newData.child('type').val() == 'import' && newData.child('saisie').isNumber() && !$id.contains('~') && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true)) || (newData.child('type').val() == 'modification' && newData.child('delta').val() == 0 && newData.child('saisie').val() > 0 && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('inventaire').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('operateur').val() == true) && !$id.contains('~') && root.child($env).child('mouvements').child(newData.child('demande').val()).child('type').val() == 'demande' && !root.child($env).child('mouvements').child(newData.child('demande').val() + '~d').exists() && (root.child($env).child('mouvements').child(newData.child('demande').val()).child('by').val() == root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val() || (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true))) || ((newData.child('type').val() == 'approbation' || newData.child('type').val() == 'refus') && newData.child('delta').val() == 0 && newData.child('saisie').isNumber() && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true) && $id == newData.child('demande').val() + '~d' && root.child($env).child('mouvements').child(newData.child('demande').val()).child('type').val() == 'demande') || (newData.child('type').val() == 'cloture' && newData.child('delta').val() == 0 && newData.child('saisie').isNumber() && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true) && $id == newData.child('demande').val() + '~c' && root.child($env).child('mouvements').child(newData.child('demande').val()).child('type').val() == 'demande') || (newData.child('type').val() == 'reception' && newData.child('delta').val() > 0 && newData.child('delta').val() == newData.child('saisie').val() && ((root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true) || (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('operateur').val() == true && root.child($env).child('mouvements').child(newData.child('demande').val()).child('by').val() == root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val())) && !$id.contains('~') && root.child($env).child('mouvements').child(newData.child('demande').val() + '~d').child('type').val() == 'approbation' && !root.child($env).child('mouvements').child(newData.child('demande').val() + '~c').exists()))) || (newData.child('by').val() == root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val() && newData.child('code').val() == data.child('code').val() && newData.child('delta').val() == data.child('delta').val() && newData.child('t').val() == data.child('t').val() && newData.child('by').val() == data.child('by').val() && newData.child('type').val() == data.child('type').val() && newData.child('saisie').val() == data.child('saisie').val() && newData.child('note').val() == data.child('note').val() && newData.child('demande').val() == data.child('demande').val() && newData.child('lg').val() == data.child('lg').val()))",
+          "code": {
+            ".validate": true
+          },
+          "delta": {
+            ".validate": true
+          },
+          "type": {
+            ".validate": true
+          },
+          "saisie": {
+            ".validate": true
+          },
+          "by": {
+            ".validate": true
+          },
+          "t": {
+            ".validate": true
+          },
+          "s": {
+            ".validate": true
+          },
+          "note": {
+            ".validate": true
+          },
+          "demande": {
+            ".validate": true
+          },
+          "dateAction_t": {
+            ".validate": true
+          },
+          "envoiFirebase_s": {
+            ".validate": true
+          },
+          "compte": {
+            ".validate": true
+          },
+          "attendu": {
+            ".validate": true
+          },
+          "lg": {
+            ".validate": true
+          },
+          "$autre": {
+            ".validate": false
+          }
+        }
+      },
+      "inventaires": {
+        ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif'",
+        ".write": "!newData.exists() && ($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superadmin').val() == true",
+        "$s": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superuser').val() == true) && newData.child('nom').val().length > 0 && newData.child('nom').val().length <= 80 && newData.child('t0').isNumber() && newData.child('aveugle').isBoolean() && newData.child('by').val() == (data.exists() ? data.child('by').val() : root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()) && (!newData.hasChild('mg') || newData.child('mg').val().length <= 80) && (!newData.hasChild('em') || newData.child('em').val().length <= 80) && (!newData.hasChild('tv') || newData.child('tv').isNumber() && newData.child('tv').val() >= 0) && (!newData.hasChild('tu') || newData.child('tu').val() == 'u' || newData.child('tu').val() == 'p') && (!newData.hasChild('fin') || newData.child('fin').isNumber()) && (newData.child('finBy').val() == data.child('finBy').val() || newData.child('finBy').val() == root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val())",
+          "nom": {
+            ".validate": true
+          },
+          "t0": {
+            ".validate": true
+          },
+          "mg": {
+            ".validate": true
+          },
+          "em": {
+            ".validate": true
+          },
+          "by": {
+            ".validate": true
+          },
+          "aveugle": {
+            ".validate": true
+          },
+          "tv": {
+            ".validate": true
+          },
+          "tu": {
+            ".validate": true
+          },
+          "fin": {
+            ".validate": true
+          },
+          "finBy": {
+            ".validate": true
+          },
+          "cod": {
+            ".validate": "newData.hasChildren()",
+            "$i": {
+              ".validate": "$i.matches(/^([0-9]|[1-9][0-9]|[1-4][0-9][0-9])$/) && newData.val().length >= 1 && newData.val().length <= 150"
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "mailrules": {
+        ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('securityofficer').val() == true)",
+        "demande": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true && newData.child('on').isBoolean() && newData.child('req').isBoolean() && (!newData.hasChild('subject') || newData.child('subject').val().length <= 200) && (!newData.hasChild('msg') || newData.child('msg').val().length <= 5000)",
+          "on": {
+            ".validate": true
+          },
+          "req": {
+            ".validate": true
+          },
+          "subject": {
+            ".validate": true
+          },
+          "msg": {
+            ".validate": true
+          },
+          "roles": {
+            "$i": {
+              ".validate": "$i.matches(/^[0-7]$/) && (newData.val() == 'superadmin' || newData.val() == 'admin' || newData.val() == 'securityofficer' || newData.val() == 'superuser' || newData.val() == 'finance' || newData.val() == 'inventaire' || newData.val() == 'operateur' || newData.val() == 'lecteur')"
+            }
+          },
+          "people": {
+            "$i": {
+              ".validate": "$i.matches(/^([0-9]|[1-9][0-9]|1[0-9][0-9])$/) && newData.val().matches(/^[a-z0-9@,_+-]{1,150}$/)"
+            }
+          },
+          "$autre": {
+            ".validate": false
+          }
+        },
+        "decision": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true && newData.child('on').isBoolean() && newData.child('req').isBoolean() && (!newData.hasChild('subject') || newData.child('subject').val().length <= 200) && (!newData.hasChild('msg') || newData.child('msg').val().length <= 5000)",
+          "on": {
+            ".validate": true
+          },
+          "req": {
+            ".validate": true
+          },
+          "subject": {
+            ".validate": true
+          },
+          "msg": {
+            ".validate": true
+          },
+          "roles": {
+            "$i": {
+              ".validate": "$i.matches(/^[0-7]$/) && (newData.val() == 'superadmin' || newData.val() == 'admin' || newData.val() == 'securityofficer' || newData.val() == 'superuser' || newData.val() == 'finance' || newData.val() == 'inventaire' || newData.val() == 'operateur' || newData.val() == 'lecteur')"
+            }
+          },
+          "people": {
+            "$i": {
+              ".validate": "$i.matches(/^([0-9]|[1-9][0-9]|1[0-9][0-9])$/) && newData.val().matches(/^[a-z0-9@,_+-]{1,150}$/)"
+            }
+          },
+          "$autre": {
+            ".validate": false
+          }
+        },
+        "reception": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true && newData.child('on').isBoolean() && newData.child('req').isBoolean() && (!newData.hasChild('subject') || newData.child('subject').val().length <= 200) && (!newData.hasChild('msg') || newData.child('msg').val().length <= 5000)",
+          "on": {
+            ".validate": true
+          },
+          "req": {
+            ".validate": true
+          },
+          "subject": {
+            ".validate": true
+          },
+          "msg": {
+            ".validate": true
+          },
+          "roles": {
+            "$i": {
+              ".validate": "$i.matches(/^[0-7]$/) && (newData.val() == 'superadmin' || newData.val() == 'admin' || newData.val() == 'securityofficer' || newData.val() == 'superuser' || newData.val() == 'finance' || newData.val() == 'inventaire' || newData.val() == 'operateur' || newData.val() == 'lecteur')"
+            }
+          },
+          "people": {
+            "$i": {
+              ".validate": "$i.matches(/^([0-9]|[1-9][0-9]|1[0-9][0-9])$/) && newData.val().matches(/^[a-z0-9@,_+-]{1,150}$/)"
+            }
+          },
+          "$autre": {
+            ".validate": false
+          }
+        },
+        "cloture": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true && newData.child('on').isBoolean() && newData.child('req').isBoolean() && (!newData.hasChild('subject') || newData.child('subject').val().length <= 200) && (!newData.hasChild('msg') || newData.child('msg').val().length <= 5000)",
+          "on": {
+            ".validate": true
+          },
+          "req": {
+            ".validate": true
+          },
+          "subject": {
+            ".validate": true
+          },
+          "msg": {
+            ".validate": true
+          },
+          "roles": {
+            "$i": {
+              ".validate": "$i.matches(/^[0-7]$/) && (newData.val() == 'superadmin' || newData.val() == 'admin' || newData.val() == 'securityofficer' || newData.val() == 'superuser' || newData.val() == 'finance' || newData.val() == 'inventaire' || newData.val() == 'operateur' || newData.val() == 'lecteur')"
+            }
+          },
+          "people": {
+            "$i": {
+              ".validate": "$i.matches(/^([0-9]|[1-9][0-9]|1[0-9][0-9])$/) && newData.val().matches(/^[a-z0-9@,_+-]{1,150}$/)"
+            }
+          },
+          "$autre": {
+            ".validate": false
+          }
+        },
+        "seuil": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true && newData.child('on').isBoolean() && newData.child('req').isBoolean() && (!newData.hasChild('subject') || newData.child('subject').val().length <= 200) && (!newData.hasChild('msg') || newData.child('msg').val().length <= 5000)",
+          "on": {
+            ".validate": true
+          },
+          "req": {
+            ".validate": true
+          },
+          "subject": {
+            ".validate": true
+          },
+          "msg": {
+            ".validate": true
+          },
+          "roles": {
+            "$i": {
+              ".validate": "$i.matches(/^[0-7]$/) && (newData.val() == 'superadmin' || newData.val() == 'admin' || newData.val() == 'securityofficer' || newData.val() == 'superuser' || newData.val() == 'finance' || newData.val() == 'inventaire' || newData.val() == 'operateur' || newData.val() == 'lecteur')"
+            }
+          },
+          "people": {
+            "$i": {
+              ".validate": "$i.matches(/^([0-9]|[1-9][0-9]|1[0-9][0-9])$/) && newData.val().matches(/^[a-z0-9@,_+-]{1,150}$/)"
+            }
+          },
+          "$autre": {
+            ".validate": false
+          }
+        },
+        "resume": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true && newData.child('on').isBoolean() && newData.child('req').isBoolean() && (!newData.hasChild('subject') || newData.child('subject').val().length <= 200) && (!newData.hasChild('msg') || newData.child('msg').val().length <= 5000)",
+          "on": {
+            ".validate": true
+          },
+          "req": {
+            ".validate": true
+          },
+          "subject": {
+            ".validate": true
+          },
+          "msg": {
+            ".validate": true
+          },
+          "roles": {
+            "$i": {
+              ".validate": "$i.matches(/^[0-7]$/) && (newData.val() == 'superadmin' || newData.val() == 'admin' || newData.val() == 'securityofficer' || newData.val() == 'superuser' || newData.val() == 'finance' || newData.val() == 'inventaire' || newData.val() == 'operateur' || newData.val() == 'lecteur')"
+            }
+          },
+          "people": {
+            "$i": {
+              ".validate": "$i.matches(/^([0-9]|[1-9][0-9]|1[0-9][0-9])$/) && newData.val().matches(/^[a-z0-9@,_+-]{1,150}$/)"
+            }
+          },
+          "$autre": {
+            ".validate": false
+          }
+        },
+        "inventaire": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true && newData.child('on').isBoolean() && newData.child('req').isBoolean() && (!newData.hasChild('subject') || newData.child('subject').val().length <= 200) && (!newData.hasChild('msg') || newData.child('msg').val().length <= 5000)",
+          "on": {
+            ".validate": true
+          },
+          "req": {
+            ".validate": true
+          },
+          "subject": {
+            ".validate": true
+          },
+          "msg": {
+            ".validate": true
+          },
+          "roles": {
+            "$i": {
+              ".validate": "$i.matches(/^[0-7]$/) && (newData.val() == 'superadmin' || newData.val() == 'admin' || newData.val() == 'securityofficer' || newData.val() == 'superuser' || newData.val() == 'finance' || newData.val() == 'inventaire' || newData.val() == 'operateur' || newData.val() == 'lecteur')"
+            }
+          },
+          "people": {
+            "$i": {
+              ".validate": "$i.matches(/^([0-9]|[1-9][0-9]|1[0-9][0-9])$/) && newData.val().matches(/^[a-z0-9@,_+-]{1,150}$/)"
+            }
+          },
+          "$autre": {
+            ".validate": false
+          }
+        },
+        "schedules": {
+          "$id": {
+            ".write": "$id.matches(/^[A-Za-z0-9_:-]{1,60}$/) && ($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true && (!newData.exists() || (newData.child('on').isBoolean() && newData.child('onlyIfAny').isBoolean() && (newData.child('report').val() == 'acommander' || newData.child('report').val() == 'peremptions' || newData.child('report').val() == 'demandes') && (newData.child('freq').val() == 'day' || newData.child('freq').val() == 'week' || newData.child('freq').val() == 'month') && (!newData.hasChild('hour') || newData.child('hour').isNumber() && newData.child('hour').val() >= 0 && newData.child('hour').val() <= 23 && newData.child('hour').val() % 1 == 0) && (!newData.hasChild('dow') || newData.child('dow').isNumber() && newData.child('dow').val() >= 1 && newData.child('dow').val() <= 7 && newData.child('dow').val() % 1 == 0) && (!newData.hasChild('dom') || newData.child('dom').isNumber() && newData.child('dom').val() >= 1 && newData.child('dom').val() <= 31 && newData.child('dom').val() % 1 == 0) && (!newData.hasChild('subject') || newData.child('subject').val().length <= 200) && (!newData.hasChild('msg') || newData.child('msg').val().length <= 5000)))",
+            "on": {
+              ".validate": true
+            },
+            "report": {
+              ".validate": true
+            },
+            "freq": {
+              ".validate": true
+            },
+            "hour": {
+              ".validate": true
+            },
+            "dow": {
+              ".validate": true
+            },
+            "dom": {
+              ".validate": true
+            },
+            "onlyIfAny": {
+              ".validate": true
+            },
+            "subject": {
+              ".validate": true
+            },
+            "msg": {
+              ".validate": true
+            },
+            "roles": {
+              "$i": {
+                ".validate": "$i.matches(/^[0-7]$/) && (newData.val() == 'superadmin' || newData.val() == 'admin' || newData.val() == 'securityofficer' || newData.val() == 'superuser' || newData.val() == 'finance' || newData.val() == 'inventaire' || newData.val() == 'operateur' || newData.val() == 'lecteur')"
+              }
+            },
+            "people": {
+              "$i": {
+                ".validate": "$i.matches(/^([0-9]|[1-9][0-9]|1[0-9][0-9])$/) && newData.val().matches(/^[a-z0-9@,_+-]{1,150}$/)"
+              }
+            },
+            "$autre": {
+              ".validate": false
+            }
+          }
+        },
+        "cfg": {
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true && newData.child('days').isNumber() && newData.child('days').val() >= 0 && newData.child('days').val() <= 3650 && newData.child('days').val() % 1 == 0",
+          "days": {
+            ".validate": true
+          },
+          "$autre": {
+            ".validate": false
+          }
+        }
+      },
+      "emails": {
+        ".indexOn": [
+          "t"
+        ],
+        ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('securityofficer').val() == true)",
+        ".write": false
+      },
+      "emailsent": {
+        ".read": false,
+        ".write": false
+      },
+      "connexions": {
+        ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true || root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('securityofficer').val() == true)",
+        ".write": "!newData.exists() && ($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('superadmin').val() == true",
+        "$code": {
+          ".read": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val() == $code)",
+          ".write": "($env == 'dev' || $env == 'test' || $env == 'prod') && auth != null && auth.token.email_verified == true && root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).exists() && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('cle').val() == auth.token.email.toLowerCase().replace('.', ',') && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('etat').val() == 'actif' && (((root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val() == $code) && (!data.exists() && newData.child('premiere').val() == now && newData.child('derniere').val() == now || data.exists() && newData.child('premiere').val() == data.child('premiere').val() && newData.child('derniere').val() == now)) || (!newData.exists() && !(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val() == $code) && root.child($env).child('personnes').child(root.child($env).child('acces').child(auth.token.email.toLowerCase().replace('.', ',')).val()).child('roles').child('admin').val() == true))",
+          "premiere": {
+            ".validate": true
+          },
+          "derniere": {
+            ".validate": true
+          },
+          "$autre": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}

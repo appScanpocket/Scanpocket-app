@@ -1,0 +1,8 @@
+/* largeur : rien ne depasse de l'ecran, meme sur un telephone etroit (les roles peuvent passer a la ligne apres un +) */
+html,body{overflow-x:clip}
+header .htit{min-width:0;flex:1}
+header #sync{flex:none}
+#tools .btn{padding:10px 4px;font-size:14px;white-space:nowrap}
+/* telephone : les cartes occupent toute la largeur, alignees sur le bleu de l en-tete et la barre du bas */
+@media (max-width:640px){main{padding-left:0;padding-right:0}main .panel,#home details.taches,#home .vhome{border-left-width:0;border-right-width:0;border-radius:0}}
+@media (max-width:360px){#tools{gap:4px;padding-left:6px;padding-right:6px}#tools .btn{font-size:13px;padding:10px 2px}}

@@ -1,0 +1,38 @@
+/* Accueil : panneau scanner, blocs « A traiter » / valeur / taches, barre du bas, fenetres (reprise de l'application existante) */
+dialog{max-width:none;width:min(calc(100vw - 24px),616px);border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,16,34,.6)}
+dialog .row{margin-top:8px;flex-wrap:wrap}
+.row>*{flex:1}
+#reader{margin-top:10px;border-radius:10px;overflow:hidden;min-height:1px}
+.bcrow{display:flex;gap:6px;align-items:flex-end;margin-top:14px}
+.ivband{background:color-mix(in srgb,var(--acc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 55%,var(--line));border-left:6px solid var(--acc);border-radius:12px;padding:10px 12px;margin:12px 0 0;display:flex;flex-direction:column;gap:2px}
+.ivband small{color:var(--mute)}.ivbar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 2px}.ivbar i{display:block;height:100%;background:#2E9E5B}
+.ivchip{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700;background:var(--acc);color:#14213D;vertical-align:middle}
+.ivpiece{background:color-mix(in srgb,var(--acc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 55%,var(--line));border-left:6px solid var(--acc);border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:14px}
+.ivlinks{display:flex;gap:16px;margin-top:4px}.ivlinks button{background:none;border:0;padding:6px 0;font:inherit;font-weight:700;color:#1a56b0;cursor:pointer}
+.ivrl{list-style:none;margin:0;padding:0}.ivrl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 6px;border-top:1px solid var(--line);border-left:5px solid var(--acc);cursor:pointer}.ivrl li small{display:block;color:var(--mute)}.ivrl .ch{font-size:26px;color:var(--mute)}
+.scrow{margin-top:16px}.scrow .fl{position:relative;display:block;margin:0}.scrow .step{flex:0 0 78px}
+.scrow .flab{position:absolute;top:-9px;left:12px;background:var(--card);padding:0 6px;font-size:12px;font-weight:700;color:var(--ink);line-height:1.1;z-index:2;white-space:nowrap}
+.scrow input{margin:0}.scrow #manualBtn{flex:none;width:46px;min-height:42px;padding:0}
+#scanBtn:before{content:'';display:inline-block;width:24px;height:24px;vertical-align:-6px;margin-right:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314213D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16'/%3E%3Cpath d='M8 9.5v5M10.5 9.5v5M13 9.5v5M15.5 9.5v5'/%3E%3C/svg%3E") center/contain no-repeat}
+#home details.taches{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+#home summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px;font-weight:700;list-style:none}
+#home summary::-webkit-details-marker{display:none}
+#home summary b{background:var(--ink);color:var(--card);border-radius:999px;padding:0 9px;font-size:13px;min-width:22px;text-align:center}
+#home summary .mini{display:flex;gap:4px;margin-left:auto}
+#home summary .mini i{font-style:normal;font-size:12px;font-weight:700;color:#fff;border-radius:999px;padding:1px 8px}
+#home summary .der{margin-left:auto;font-weight:400;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%}
+#home .hl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-top:1px solid var(--line);border-left:5px solid var(--line);cursor:pointer}
+#home .hl span{display:flex;flex-direction:column;min-width:0}
+#home .hl small{color:var(--mute)}
+#home .hl .bd{color:#fff;font-weight:700;border-radius:999px;padding:2px 10px;flex:0 0 auto}
+#home .vhome{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}#home .vhome .hl{border-top:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools>*{flex:1 1 140px;text-align:center}
+#tools{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;border-radius:0;border-width:1px 0 0;flex-wrap:nowrap;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 8px rgba(0,0,0,.12)}
+#tools>*{flex:1 1 0;min-width:0;margin:0}
+main{padding-bottom:84px}
+.fl{display:block;position:relative;margin-top:16px}
+/* un liseré de couleur à gauche de chaque section, comme « Valeur du stock » */
+#home #hta{border-left:5px solid #F2A900}#home #htd{border-left:5px solid #2E9E5B}#plist{border-left:5px solid #14213D}
+#majbar{position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#14213D;color:#fff;padding:6px 12px;font-weight:600}#majbar .btn{min-height:34px;padding:2px 12px}

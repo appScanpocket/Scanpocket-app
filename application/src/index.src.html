@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14213D">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../EnvCommon/icon-splash-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../EnvCommon/icon-splash-192.png">
+<title>Scanpocket DEV</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+<!--@include style/theme.css-->
+<!--@include style/entete.css-->
+<!--@include style/accueil.css-->
+<!--@include style/liste.css-->
+<!--@include style/piece.css-->
+<!--@include style/demandes.css-->
+<!--@include style/rapports.css-->
+<!--@include style/etiquettes.css-->
+<!--@include style/connexion.css-->
+<!--@include style/largeur.css-->
+<!--@include style/attente.css-->
+<!--@include style/alerte.css-->
+<!--@include style/bon_livraison.css-->
+</style>
+<script src="config.js"></script>
+<script>/* icone de la page et de l'ecran d'accueil (iOS) propre a l'environnement : DEV et TEST ont leur bandeau colore, la PRODUCTION garde l'icone normale */
+(function () { var n = String((window.APP_ENV || {}).name || '').toLowerCase(), s = (n === 'dev' || n === 'test') ? '-' + n : '';
+  /* DEV et TEST sont dans un sous-dossier (EnvCommon est au-dessus : ../EnvCommon/) ; la PRODUCTION est a la racine du site (EnvCommon/) */
+  [].forEach.call(document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]'), function (l) { var h = l.getAttribute('href').replace('icon-splash-192.png', 'icon-splash' + s + '-192.png'); l.setAttribute('href', s ? h : h.replace('../EnvCommon/', 'EnvCommon/')); }); })();</script>
+<script>
+<!--@include vendor/html5-qrcode.min.js-->
+</script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+'use strict';
+<!--@include socle/outils.js-->
+<!--@include composants/toast.js-->
+<!--@include socle/session.js-->
+<!--@include socle/roles.js-->
+<!--@include socle/piece_droits.js-->
+<!--@include socle/codes.js-->
+<!--@include socle/image.js-->
+<!--@include socle/demandes.js-->
+<!--@include socle/demandes_actions.js-->
+<!--@include socle/piece_lignes.js-->
+<!--@include socle/piece_saisie.js-->
+<!--@include socle/piece_statuts.js-->
+<!--@include socle/accueil_taches.js-->
+<!--@include socle/dormants.js-->
+<!--@include socle/stockage.js-->
+<!--@include socle/peremptions.js-->
+<!--@include socle/piece.js-->
+<!--@include socle/dates_saisie.js-->
+<!--@include socle/liste.js-->
+<!--@include socle/journal.js-->
+<!--@include socle/donnees.js-->
+<!--@include socle/photos.js-->
+<!--@include socle/prix.js-->
+<!--@include socle/magasins.js-->
+<!--@include socle/annuaire.js-->
+<!--@include socle/deconnexion.js-->
+<!--@include socle/proprietaire.js-->
+<!--@include socle/connexions.js-->
+<!--@include socle/inventaires.js-->
+<!--@include socle/historique.js-->
+<!--@include socle/pieces_ecriture.js-->
+<!--@include socle/pieces_actions.js-->
+<!--@include socle/administration.js-->
+<!--@include socle/bon_livraison.js-->
+<!--@include socle/rapports.js-->
+<!--@include socle/valeur_stock.js-->
+<!--@include socle/rapports_calculs.js-->
+<!--@include socle/inventaire_session.js-->
+<!--@include socle/inventaire_rapport.js-->
+<!--@include socle/zip.js-->
+<!--@include socle/xlsx.js-->
+<!--@include socle/export.js-->
+<!--@include socle/etiquettes.js-->
+<!--@include socle/journal_liste.js-->
+<!--@include socle/sauvegardes.js-->
+<!--@include socle/sauvegarde_complete.js-->
+<!--@include socle/reperes.js-->
+<!--@include socle/lien_profond.js-->
+<!--@include socle/mise_a_jour.js-->
+<!--@include socle/import_fichier.js-->
+<!--@include socle/utilisateurs.js-->
+<!--@include socle/emails.js-->
+<!--@include socle/photos_masse.js-->
+<!--@include socle/scan.js-->
+<!--@include socle/camera.js-->
+<!--@include socle/veille.js-->
+<!--@include composants/entete.js-->
+<!--@include composants/popup.js-->
+<!--@include composants/attente.js-->
+<!--@include composants/confirmer.js-->
+<!--@include composants/compte.js-->
+<!--@include composants/panneau_scanner.js-->
+<!--@include composants/blocs_accueil.js-->
+<!--@include composants/ligne_piece.js-->
+<!--@include composants/piece_entete.js-->
+<!--@include composants/bandeau_demande.js-->
+<!--@include composants/piece_pied.js-->
+<!--@include composants/piece_stock.js-->
+<!--@include composants/piece_produit.js-->
+<!--@include composants/choix.js-->
+<!--@include composants/code_inconnu.js-->
+<!--@include composants/liste_pieces.js-->
+<!--@include composants/classement_filtre.js-->
+<!--@include composants/fenetre.js-->
+<!--@include composants/carte_ligne.js-->
+<!--@include composants/barre_tri.js-->
+<!--@include composants/commander.js-->
+<!--@include composants/peremptions.js-->
+<!--@include composants/dormants.js-->
+<!--@include composants/formulaire_demande.js-->
+<!--@include composants/liste_demandes.js-->
+<!--@include composants/detail_demande.js-->
+<!--@include composants/historique_piece.js-->
+<!--@include composants/transfert.js-->
+<!--@include composants/ligne_edition.js-->
+<!--@include composants/corbeille.js-->
+<!--@include composants/menu_cartes.js-->
+<!--@include composants/champ_date.js-->
+<!--@include composants/rapports.js-->
+<!--@include composants/administration.js-->
+<!--@include composants/bon_livraison.js-->
+<!--@include composants/magasins.js-->
+<!--@include composants/inventaire.js-->
+<!--@include composants/inventaire_bandeau.js-->
+<!--@include composants/etiquettes.js-->
+<!--@include composants/journal_liste.js-->
+<!--@include composants/sauvegardes.js-->
+<!--@include composants/synchro_externe.js-->
+<!--@include composants/import_fichier.js-->
+<!--@include composants/utilisateurs.js-->
+<!--@include composants/emails.js-->
+<!--@include composants/photos_admin.js-->
+<!--@include composants/confirmer_code.js-->
+<!--@include composants/telechargement.js-->
+<!--@include ecrans/connexion.js-->
+<!--@include ecrans/piece.js-->
+<!--@include ecrans/code_inconnu.js-->
+<!--@include ecrans/demande_commander.js-->
+<!--@include ecrans/peremptions.js-->
+<!--@include ecrans/dormants.js-->
+<!--@include ecrans/demande_tout.js-->
+<!--@include ecrans/demande_formulaire.js-->
+<!--@include ecrans/demandes_liste.js-->
+<!--@include ecrans/demande_detail.js-->
+<!--@include ecrans/piece_champs.js-->
+<!--@include ecrans/piece_aveugle.js-->
+<!--@include ecrans/piece_enregistrement.js-->
+<!--@include ecrans/historique.js-->
+<!--@include ecrans/transfert.js-->
+<!--@include ecrans/ligne_edition.js-->
+<!--@include ecrans/corbeille.js-->
+<!--@include ecrans/magasins.js-->
+<!--@include ecrans/inventaire.js-->
+<!--@include ecrans/inventaire_bandeau.js-->
+<!--@include ecrans/etiquettes.js-->
+<!--@include ecrans/journal.js-->
+<!--@include ecrans/sauvegardes.js-->
+<!--@include ecrans/sauvegarde_complete.js-->
+<!--@include ecrans/synchro_externe.js-->
+<!--@include ecrans/import_fichier.js-->
+<!--@include ecrans/utilisateurs.js-->
+<!--@include ecrans/emails.js-->
+<!--@include ecrans/photos_admin.js-->
+<!--@include ecrans/bon_livraison.js-->
+<!--@include ecrans/administration_appareil.js-->
+<!--@include ecrans/administration.js-->
+<!--@include ecrans/rapports.js-->
+<!--@include ecrans/classement_filtre.js-->
+<!--@include ecrans/accueil.js-->
+<!--@include ecrans/accueil_scanner.js-->
+<!--@include ecrans/lien_profond.js-->
+<!--@include ecrans/mise_a_jour.js-->
+<!--@include ecrans/champ_date.js-->
+<!--@include ecrans/appli.js-->
+})();
+</script>
+</body>
+</html>

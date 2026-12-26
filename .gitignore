@@ -1,0 +1,12 @@
+# Donnees et fichiers generes : jamais dans git
+local/app/
+local/livraison/
+local/donnees*/
+local/certificats/
+local/.test_donnees*/
+local/config.json
+node_modules/
+*.db
+*.db-wal
+*.db-shm
+*.zip

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scanpocket 1.0 - Mode d'emploi</title>
+<style>
+:root{--ink:#14213D;--line:#B9C2D3;--mute:#5B6678;--ok:#DDF4E4;--okb:#1b7f3b;--warn:#FFF1B8;--warnb:#C98A00;--bad:#FBDDDA;--badb:#B3261E;--clair:#EEF4FF;--clairb:#0b57d0}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:#EEF1F5}
+header{background:var(--ink);color:#fff;padding:22px 32px}
+header h1{margin:0 0 4px;font-size:24px}
+header p{margin:0;color:#c9d2e6}
+main{max-width:980px;margin:0 auto;padding:20px 20px 60px}
+h2{margin:34px 0 8px;font-size:21px;border-bottom:2px solid var(--line);padding-bottom:4px}
+h3{margin:20px 0 6px;font-size:16px}
+p,li{max-width:80ch}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 18px;margin:14px 0}
+nav.toc ol{margin:6px 0;padding-left:22px;columns:2;column-gap:30px}
+nav.toc a{color:var(--clairb);text-decoration:none}
+.clair,.fait,.warn,.bad,.nv{border-radius:6px;padding:10px 14px;margin:10px 0}
+.clair{background:var(--clair);border-left:4px solid var(--clairb)}
+.fait{background:var(--ok);border-left:4px solid var(--okb)}
+.warn{background:var(--warn);border-left:4px solid var(--warnb)}
+.bad{background:var(--bad);border-left:4px solid var(--badb)}
+.nv{background:#fff;border:1px dashed var(--warnb);border-left:4px solid var(--warnb)}
+.t{display:block;font-weight:700;margin-bottom:2px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:8px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#E4E9F2}
+td.o{background:var(--ok);text-align:center}
+td.n{background:#F4F5F8;text-align:center;color:var(--mute)}
+code{background:#E7EBF2;border-radius:4px;padding:0 4px;font-size:13px}
+.src{color:var(--mute);font-size:13px}
+.btn{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:6px;padding:0 6px;font-weight:600;font-size:13px}
+ol.pas li{margin:3px 0}
+</style>
+<style media="print">
+body{background:#fff;font-size:11pt}
+header{background:#fff;color:#000;border-bottom:2px solid #000;padding:8px 0}
+header p{color:#333}
+main{max-width:none;padding:0}
+nav.toc ol{columns:1}
+table,.clair,.fait,.warn,.bad,.nv{page-break-inside:avoid}
+h2,h3{page-break-after:avoid}
+a{color:#000;text-decoration:none}
+</style></head><body>
+<header><h1>Scanpocket 1.0 - Mode d'emploi</h1><p>Pour les utilisatrices, les utilisateurs et les administrateurs - édition du 18/10/2026</p></header>
+<main>
+<p class="src">Les noms, les codes, les quantités et les dates de ce document sont fictifs. Quand un point n'a pas pu être vérifié, il est écrit « non vérifié ». Les rôles qui ont accès à une fonction sont indiqués entre parenthèses. Le numéro exact de l'application s'affiche en bas de l'écran d'accueil et dans « État du système » (il change à chaque publication ; dans ce document on dit seulement « version 1.0 »). Aucune capture d'écran dans cette édition.</p>
+
+<nav class="toc"><b>Sommaire</b>
+<ol>
+<li><a href="#a1">À quoi sert Scanpocket</a></li>
+<li><a href="#a2">Ouvrir l'application</a></li>
+<li><a href="#a3">Se connecter, première fois</a></li>
+<li><a href="#a4">Les rôles</a></li>
+<li><a href="#a5">L'écran d'accueil</a></li>
+<li><a href="#a6">Les articles</a></li>
+<li><a href="#a7">Les mouvements de stock</a></li>
+<li><a href="#a8">Demandes et réceptions</a></li>
+<li><a href="#a9">Inventaires</a></li>
+<li><a href="#a10">Photos</a></li>
+<li><a href="#a11">Import et export</a></li>
+<li><a href="#a12">Sauvegarde et restauration</a></li>
+<li><a href="#a13">E-mails</a></li>
+<li><a href="#a14">Gestion des personnes</a></li>
+<li><a href="#a15">Les environnements DEV, TEST et PROD</a></li>
+<li><a href="#a16">Hors ligne et synchronisation</a></li>
+<li><a href="#a17">Copie locale et changement de personne</a></li>
+<li><a href="#a18">Autres écrans utiles</a></li>
+<li><a href="#a19">Quand quelque chose ne va pas</a></li>
+<li><a href="#a20">Ce qui est vérifié, ce qui ne l'est pas</a></li>
+</ol></nav>
+
+<h2 id="a1">1. À quoi sert Scanpocket</h2>
+<div class="clair"><b class="t">En une phrase</b>Scanpocket suit des articles, leur stock et leurs mouvements. Il s'utilise dans le navigateur d'un téléphone ou d'un ordinateur, avec un mode hors ligne.</div>
+<ul>
+<li>On retrouve un article en scannant son code-barres ou en le cherchant dans la liste.</li>
+<li>On change le stock par des mouvements (entrée, sortie, inventaire). Chaque mouvement garde son auteur et sa date.</li>
+<li>On demande des articles, une personne autorisée approuve, puis on enregistre la réception.</li>
+<li>On fait des inventaires, seul ou à plusieurs.</li>
+<li>Des e-mails préviennent les bonnes personnes.</li>
+<li>Les administrateurs gèrent les personnes, les sauvegardes et les réglages.</li>
+</ul>
+
+<h2 id="a2">2. Ouvrir l'application</h2>
+<p>L'application est un site web. Il n'y a rien à installer. Trois sites existent, un par environnement (voir la partie 15) :</p>
+<table><tr><th>Environnement</th><th>Adresse (forme)</th><th>Pour quoi faire</th></tr>
+<tr><td>DEV</td><td><code>https://appscanpocket.github.io/Scanpocket-app/dev/</code></td><td>Essayer les nouveautés</td></tr>
+<tr><td>TEST</td><td><code>https://appscanpocket.github.io/Scanpocket-app/test/</code></td><td>Vérifier avant la mise en service</td></tr>
+<tr><td>PROD</td><td><code>https://appscanpocket.github.io/Scanpocket-app/</code> (la racine du site)</td><td>Le travail réel</td></tr></table>
+<p>En DEV et en TEST, une barre colorée en haut de l'écran rappelle l'environnement et dit que les données ne sont pas réelles. En PROD, il n'y a pas de barre.</p>
+<p>Sur un téléphone, le navigateur peut proposer d'ajouter l'application à l'écran d'accueil. Les icônes de DEV (violette), de TEST (orange) et de PROD (normale) sont différentes pour ne pas les confondre.</p>
+<div class="nv"><b class="t">État de vérification</b>Fait : le site DEV est publié et s'ouvre (constaté par le responsable du projet). Non vérifié : l'ajout à l'écran d'accueil sur un vrai téléphone, l'ouverture des sites TEST et PROD (pas encore publiés au moment de l'écriture).</div>
+
+<h2 id="a3">3. Se connecter, première fois</h2>
+<h3>Si tu as déjà un mot de passe</h3>
+<p>Saisis ton adresse e-mail et ton mot de passe, puis appuie sur <span class="btn">Se connecter</span>. Si tu as oublié ton mot de passe, appuie sur <span class="btn">Mot de passe oublié</span> : un e-mail arrive pour en choisir un nouveau.</p>
+<h3>La toute première fois</h3>
+<p>Un administrateur doit d'abord t'ajouter (partie 14) avec ton adresse e-mail. Sans cela, tu n'as accès à rien. Ensuite :</p>
+<ol class="pas">
+<li>Sur l'écran de connexion, saisis ton adresse.</li>
+<li>Appuie sur <span class="btn">Première fois : recevoir mon lien</span>.</li>
+<li>L'application affiche l'adresse et te demande de confirmer qu'elle est juste. Une faute de frappe enverrait le message à quelqu'un d'autre.</li>
+<li>Ouvre l'e-mail reçu. <b>Regarde aussi dans les courriers indésirables</b> : il y arrive parfois.</li>
+<li>Appuie sur le lien « choisir mon mot de passe » et choisis ton mot de passe. Cela confirme aussi que l'adresse est bien la tienne.</li>
+<li>Reviens à l'application et connecte-toi avec ton adresse et ce mot de passe.</li>
+</ol>
+<div class="clair"><b class="t">À savoir</b>L'application crée ton compte avec un mot de passe au hasard, que personne ne voit jamais, pas même toi. Le seul mot de passe qui compte est celui que tu choisis avec le lien.</div>
+<h3>Messages que tu peux voir</h3>
+<table><tr><th>Message</th><th>Ce que cela veut dire</th><th>Que faire</th></tr>
+<tr><td>Vérifie ta boîte mail</td><td>L'adresse n'est pas encore confirmée.</td><td>Utilise le lien reçu (boutons « Recevoir mon lien » puis « J'ai choisi mon mot de passe »), puis reconnecte-toi.</td></tr>
+<tr><td>Ton adresse ... est vérifiée, mais ton accès n'est pas encore créé (ou il a été retiré)</td><td>L'adresse est confirmée, mais aucun administrateur ne t'a ajouté dans cet environnement, ou ton accès a été retiré.</td><td>Contacte un administrateur.</td></tr>
+<tr><td>Ton accès à cet environnement a été retiré</td><td>Ta fiche est en état « retiré ».</td><td>Contacte un administrateur.</td></tr>
+<tr><td>Vérification de tes droits…</td><td>L'application lit ton rôle (il faut du réseau).</td><td>Attends quelques secondes.</td></tr></table>
+<p>Le bouton <span class="btn">Changer de compte</span> te déconnecte pour utiliser une autre adresse.</p>
+<p>Ton compte de connexion est le même dans les trois environnements, mais ton accès et tes rôles se donnent séparément dans chacun.</p>
+<div class="nv"><b class="t">État de vérification</b>Fait : le parcours complet (compte créé, e-mail de choix du mot de passe, connexion) a été essayé en DEV avec une vraie adresse par le responsable du projet. Le comportement est aussi couvert par des tests automatiques sans réseau (voir le Guide technique). Non vérifié : la durée de validité du lien de Google, la réception dans tous les services de messagerie (certains rangent le message dans les indésirables).</div>
+
+<h2 id="a4">4. Les rôles</h2>
+<p>Une personne a au moins un rôle. Les rôles se cumulent. Il en existe huit :</p>
+<table><tr><th>Rôle</th><th>En résumé</th></tr>
+<tr><td>SuperAdmin</td><td>Comprend tout ce que fait Admin. Seul à pouvoir faire la restauration exacte, la suppression complète des données d'un environnement, et « Tout supprimer » du journal des e-mails.</td></tr>
+<tr><td>Admin</td><td>Gère les personnes et tous les rôles, les magasins, les réglages, les e-mails, les sauvegardes complètes. Fait aussi tout ce que fait SuperUser.</td></tr>
+<tr><td>SecurityOfficer</td><td>Gère seulement les personnes qui ont les rôles Opérateur, Inventaire ou Lecteur. Lit le journal, l'historique et les e-mails (lecture seule).</td></tr>
+<tr><td>SuperUser</td><td>Crée et modifie les articles, importe, gère les photos, les prix, décide des demandes, lance les inventaires. Ne gère pas les personnes.</td></tr>
+<tr><td>Finance</td><td>Voit les prix et la valeur du stock. N'écrit rien.</td></tr>
+<tr><td>Inventaire</td><td>Compte les articles, saisit des entrées et des sorties, fait des demandes. Quand il compte « à l'aveugle », le stock attendu lui est caché.</td></tr>
+<tr><td>Opérateur</td><td>Saisit des entrées et des sorties, fait des demandes, enregistre la réception de ses propres demandes approuvées.</td></tr>
+<tr><td>Lecteur</td><td>Consulte seulement.</td></tr></table>
+<h3>Qui peut faire quoi</h3>
+<p>« Admin » inclut SuperAdmin, sauf pour les trois actions réservées au SuperAdmin (dernière ligne).</p>
+<table><tr><th>Action</th><th>SuperAdmin / Admin</th><th>Security Officer</th><th>Super User</th><th>Finance</th><th>Inven&shy;taire</th><th>Opé&shy;rateur</th><th>Lecteur</th></tr>
+<tr><td>Voir les articles et le stock</td><td class="o">oui</td><td class="o">oui</td><td class="o">oui</td><td class="o">oui</td><td class="o">oui</td><td class="o">oui</td><td class="o">oui</td></tr>
+<tr><td>Entrée, sortie, demande</td><td class="o">oui</td><td class="n">non</td><td class="o">oui</td><td class="n">non</td><td class="o">oui</td><td class="o">oui</td><td class="n">non</td></tr>
+<tr><td>Compter (inventaire)</td><td class="o">oui</td><td class="n">non</td><td class="o">oui</td><td class="n">non</td><td class="o">oui</td><td class="n">non</td><td class="n">non</td></tr>
+<tr><td>Approuver ou refuser une demande</td><td class="o">oui</td><td class="n">non</td><td class="o">oui</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td></tr>
+<tr><td>Enregistrer une réception</td><td class="o">oui</td><td class="n">non</td><td class="o">oui</td><td class="n">non</td><td class="n">non</td><td>ses demandes</td><td class="n">non</td></tr>
+<tr><td>Créer, modifier, supprimer un article</td><td class="o">oui</td><td class="n">non</td><td class="o">oui</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td></tr>
+<tr><td>Importer un fichier, gérer les photos</td><td class="o">oui</td><td class="n">non</td><td class="o">oui</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td></tr>
+<tr><td>Voir les prix</td><td class="o">oui</td><td class="n">non</td><td class="o">oui</td><td class="o">oui</td><td class="n">non</td><td class="n">non</td><td class="n">non</td></tr>
+<tr><td>Modifier les prix</td><td class="o">oui</td><td class="n">non</td><td class="o">oui</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td></tr>
+<tr><td>Lancer et terminer une session d'inventaire</td><td class="o">oui</td><td class="n">non</td><td class="o">oui</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td></tr>
+<tr><td>Historique d'un article et rapports</td><td class="o">oui</td><td class="o">oui</td><td class="o">oui</td><td>valeur du stock</td><td class="n">non</td><td class="n">non</td><td class="n">non</td></tr>
+<tr><td>Journal complet (Administration)</td><td class="o">oui</td><td class="o">oui</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td></tr>
+<tr><td>Magasins, réglages, e-mails (modifier)</td><td class="o">oui</td><td class="n">non (lecture des e-mails)</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td></tr>
+<tr><td>Gérer les personnes</td><td class="o">tous les rôles</td><td>rôles Opérateur, Inventaire, Lecteur</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td></tr>
+<tr><td>Sauvegarde complète, remettre depuis un fichier, tout effacer</td><td class="o">oui</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td></tr>
+<tr><td>Restauration exacte, suppression complète, « Tout supprimer » du journal des e-mails</td><td>SuperAdmin seulement</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td><td class="n">non</td></tr></table>
+<p class="src">Ce tableau vient des droits écrits dans l'application et dans les règles de la base. Dans l'écran d'un article, les boutons Modifier, Transférer, Demander et Valider sont <b>grisés</b> quand tu n'as pas le droit, alors que Historique et Inventaire <b>disparaissent</b>. Dans l'Administration, les cartes auxquelles tu n'as pas droit n'apparaissent pas. Dans tous les cas, la base refuserait l'action.</p>
+<div class="nv"><b class="t">État de vérification</b>Fait : les droits sont contrôlés par des tests automatiques (application et règles de la base, sans réseau réel). Non vérifié : un essai réel avec un compte de chaque rôle (au moins un compte Admin a été utilisé en réel).</div>
+
+<h2 id="a5">5. L'écran d'accueil</h2>
+<ul>
+<li><b>En-tête</b> : le numéro de l'application, l'environnement (sauf en PROD), tes rôles, et un bouton d'état de synchronisation. Ce bouton ouvre « Mon compte » : synchroniser maintenant, recharger la copie locale du journal, se déconnecter.</li>
+<li><b>Scanner</b> : le bouton « Scanner » active la caméra, qui lit le code-barres et ouvre l'article. On peut aussi saisir le code à la main ou utiliser un lecteur Bluetooth (champ « Code saisi ou lecteur Bluetooth », puis OK). Options : mode précis, flash, pas plus ou moins. Si le code est inconnu, l'application le dit.</li>
+<li><b>À traiter</b> : des cartes selon ton rôle (articles à commander, péremptions, demandes à décider, demandes à réceptionner). Les administrateurs voient aussi « Sauvegarde complète à faire » quand la dernière date de plus de 7 jours.</li>
+<li><b>Valeur du stock</b> (rôles qui voient les prix) et <b>Mes dernières tâches</b>.</li>
+<li><b>Liste des articles</b> : recherche par nom, code ou emplacement ; boutons de tri ; filtres ; filtre par classement.</li>
+<li><b>Barre du bas</b> : <span class="btn">Demandes</span> (si tu peux saisir du stock), <span class="btn">Rapports</span> (si tu as accès à l'historique ou aux prix), <span class="btn">Administration</span> (tout le monde ; le contenu dépend du rôle).</li>
+<li><b>Numéro de l'application</b> en bas de l'écran.</li>
+</ul>
+<div class="nv"><b class="t">État de vérification</b>Fait : écrans écrits et testés sans navigateur (tests automatiques). Non vérifié : la lecture de la caméra et du scanner sur un vrai téléphone, l'aspect sur petits écrans.</div>
+
+<h2 id="a6">6. Les articles</h2>
+<h3>Ouvrir un article</h3>
+<p>Scanne son code ou touche-le dans la liste. L'écran a un en-tête (nom, code, repères d'état), deux parties (<b>Stock</b> et <b>Produit</b>) et un pied avec des boutons.</p>
+<h3>Les repères d'état</h3>
+<p>Stock négatif (à corriger par un inventaire), rupture de stock, sous le seuil de commande, demande en attente, approuvée à réceptionner, partiellement reçue, à commander, péremption proche. Trois repères au plus sont affichés.</p>
+<h3>Le stock et les lignes</h3>
+<p>Un article peut avoir plusieurs lignes de stock (magasin, emplacement, conditionnement, unité, date de péremption, lot). Touche une ligne pour la choisir, puis règle la quantité avec les boutons plus et moins ou en la tapant. Un motif facultatif s'enregistre avec le mouvement. Valide pour enregistrer.</p>
+<h3>Les boutons du pied</h3>
+<table><tr><th>Bouton</th><th>Usage</th><th>Qui</th></tr>
+<tr><td>Valider / Enregistrer</td><td>Enregistre le changement de stock</td><td>Admin, SuperUser, Inventaire, Opérateur</td></tr>
+<tr><td>Transférer</td><td>Déplace du stock d'une ligne de départ vers une ligne d'arrivée</td><td>mêmes rôles</td></tr>
+<tr><td>Demander</td><td>Fait une demande d'achat (partie 8)</td><td>mêmes rôles</td></tr>
+<tr><td>Inventaire</td><td>Compte l'article</td><td>Admin, SuperUser, Inventaire</td></tr>
+<tr><td>Historique</td><td>Liste les mouvements de l'article, avec le stock après chacun</td><td>Admin, SecurityOfficer, SuperUser</td></tr>
+<tr><td>Modifier</td><td>Change la fiche (nom, classement, fournisseur, seuil, lignes...)</td><td>Admin, SuperUser</td></tr>
+<tr><td>Ajouter une ligne, Supprimer l'article</td><td>En mode modification</td><td>Admin, SuperUser</td></tr></table>
+<h3>Créer un article (Admin, SuperUser)</h3>
+<p>Dans l'écran de création, remplis le nom et le code, puis appuie sur « Créer l'article ». Le code d'un article est unique.</p>
+<h3>Supprimer et restaurer</h3>
+<p>Un article supprimé va à la <b>corbeille</b> : il garde ses données. Pour le retrouver : Administration, puis Sauvegardes, puis « Restaurer la corbeille » (recherche, puis bouton Restaurer).</p>
+<div class="nv"><b class="t">État de vérification</b>Fait : création d'un article en DEV réel ; calculs de statuts, droits et ligne de stock couverts par des tests automatiques. Non vérifié : essai réel de la suppression et de la restauration depuis la corbeille, de la gestion des lignes à plusieurs magasins, des transferts sur un vrai appareil.</div>
+
+<h2 id="a7">7. Les mouvements de stock</h2>
+<p>Le stock d'un article se calcule à partir du <b>journal des mouvements</b>. Chaque ligne du journal dit : quel article, de combien, quel type, qui, quand, et un motif facultatif.</p>
+<table><tr><th>Type</th><th>Effet</th></tr>
+<tr><td>entrée</td><td>Ajoute au stock</td></tr>
+<tr><td>sortie</td><td>Retire du stock</td></tr>
+<tr><td>inventaire</td><td>Remplace le stock par la quantité comptée (l'écart reste visible)</td></tr>
+<tr><td>demande, modification, approbation, refus, clôture</td><td>Suivent une demande ; pas d'effet sur le stock</td></tr>
+<tr><td>réception</td><td>Ajoute au stock la quantité reçue d'une demande approuvée</td></tr>
+<tr><td>import</td><td>Fixe le stock depuis un fichier importé</td></tr></table>
+<div class="warn"><b class="t">Le journal ne se corrige pas</b>Une ligne écrite ne se modifie pas et ne se supprime pas. Pour corriger une erreur, on ajoute un nouveau mouvement (par exemple un inventaire). Chaque ligne garde le code de son auteur, jamais son adresse e-mail.</div>
+<p>Le journal complet, tous appareils confondus, est dans Administration, puis Journal (Admin, SecurityOfficer).</p>
+<div class="nv"><b class="t">État de vérification</b>Fait : règles du journal vérifiées par des tests sans réseau réel ; entrées, sorties et demandes utilisées en DEV réel. Non vérifié : le comportement avec beaucoup d'appareils qui écrivent en même temps.</div>
+
+<h2 id="a8">8. Demandes et réceptions</h2>
+<ol class="pas">
+<li><b>Demander</b> (Admin, SuperUser, Inventaire, Opérateur) : sur l'article, bouton Demander, quantité, destination, commentaire. La demande est « en attente ». Tant qu'elle est en attente, son auteur ou un décideur peut la modifier.</li>
+<li><b>Décider</b> (Admin, SuperUser) : ouvrir la demande (bouton Consulter), puis approuver ou refuser, avec un motif.</li>
+<li><b>Réceptionner</b> (Admin, SuperUser ; l'Opérateur pour ses propres demandes) : quand la marchandise arrive, bouton Réceptionner, quantité reçue. Une réception partielle est possible : la demande devient « partiellement reçue ». La réception ajoute au stock.</li>
+<li><b>Clôturer</b> (Admin, SuperUser) : ferme une demande qui n'ira pas plus loin.</li>
+</ol>
+<p>Les états sont : en attente, approuvée, partiellement reçue, reçue, refusée, clôturée. La liste se trouve dans <span class="btn">Demandes</span>. L'écran « Articles à commander » liste les articles sous leur seuil, regroupés par fournisseur ; le bouton « Tout demander » fait toutes les demandes d'un coup.</p>
+<p>Des e-mails peuvent partir à chaque étape (partie 13).</p>
+<div class="nv"><b class="t">État de vérification</b>Fait : une demande suivie d'une réception a été faite en DEV réel. Non vérifié : refus, clôture, réception partielle, « Tout demander » en conditions réelles.</div>
+
+<h2 id="a9">9. Inventaires</h2>
+<h3>Lancer une session (Admin, SuperUser)</h3>
+<p>Administration, puis Inventaire, puis « Nouvelle session ». Choisis un nom, un magasin (ou tous), une zone facultative (début d'emplacement), le mode de comptage et l'écart toléré (en unités ou en pour cent).</p>
+<ul>
+<li><b>Quantité attendue visible</b> : le compteur voit le stock enregistré.</li>
+<li><b>À l'aveugle</b> : le compteur ne voit pas le stock attendu ; l'écart est révélé après la saisie.</li>
+</ul>
+<p>Jusqu'à l'écart toléré, le comptage est enregistré sans message. Au-delà, l'écart est montré.</p>
+<h3>Compter (Admin, SuperUser, Inventaire)</h3>
+<p>Ouvre l'article (par scan ou dans la liste) et appuie sur « Inventaire ». Un bandeau sur l'accueil montre les sessions ouvertes. Un filtre de la liste montre les articles encore à compter. L'avancement est commun à tous les compteurs.</p>
+<h3>Terminer et rapport (Admin, SuperUser)</h3>
+<p>« Terminer » ferme la session. « Rapport » montre les lignes comptées, non comptées et les écarts. Un e-mail peut prévenir (partie 13).</p>
+<div class="nv"><b class="t">État de vérification</b>Fait : logique de session, d'écart et de comptage à l'aveugle couverte par des tests automatiques. Non vérifié : une session complète en conditions réelles (à plusieurs personnes, sur téléphone).</div>
+
+<h2 id="a10">10. Photos</h2>
+<ul>
+<li>Un Admin active les photos (Administration, puis Photos). Les Admin et SuperUser peuvent alors en ajouter à un article.</li>
+<li>Export en archive ZIP, import de photos, d'un ZIP ou d'un dossier. Le nom de chaque fichier doit être le code-barres de l'article (ou sa référence).</li>
+<li>Entretien : compter les photos, nettoyer les photos orphelines (qui n'ont plus d'article), supprimer toutes les photos (Admin).</li>
+<li>Les photos sont réduites avant l'envoi pour rester légères. Les photos ne sont pas dans la sauvegarde complète, sauf si tu coches la case prévue.</li>
+</ul>
+<div class="nv"><b class="t">État de vérification</b>Fait : fonctions écrites, règles de la base et tests automatiques. Non vérifié : prise de photo sur un vrai téléphone, import en masse d'un grand dossier, temps de chargement.</div>
+
+<h2 id="a11">11. Import et export</h2>
+<h3>Importer (Admin, SuperUser)</h3>
+<p>Administration, puis Import. Choisis un fichier Excel (.xlsx) ou CSV. L'application reconnaît les colonnes par leur <b>nom</b> (sans tenir compte des accents ni des majuscules). Exemples : Référence, Code-barres, Nom, Quantité, Emplacement, Note, Catégorie, Famille, Fournisseur, Magasin, Conditionnement, Unité, Péremption, Lot, Seuil de commande, Niveau cible, Prix d'achat.</p>
+<ol class="pas">
+<li>Choisis le fichier. Un aperçu résume ce qui sera créé, modifié, ignoré, avec des avertissements.</li>
+<li>Coche ou non les options : ne pas modifier le stock des articles déjà présents, appliquer les changements de code-barres, importer aussi les prix, enregistrer le repère du système externe.</li>
+<li>Appuie sur « Importer ». L'envoi se fait par lots.</li>
+</ol>
+<div class="warn"><b class="t">Excel abîme les longs codes-barres</b>Si l'aperçu signale des codes en notation scientifique (par exemple 3,18E+18), le fichier a été abîmé par Excel. Importe le fichier .xlsx d'origine.</div>
+<p>Une copie de sécurité de l'appareil est faite juste avant un import (partie 12).</p>
+<h3>Exporter</h3>
+<p>Administration, puis Export : tous les articles et leurs lignes de stock dans un fichier Excel (tous les rôles).</p>
+<div class="nv"><b class="t">État de vérification</b>Fait : un import réel d'un fichier d'essai a réussi en DEV ; analyse des colonnes couverte par des tests automatiques. Non vérifié : de gros fichiers (milliers de lignes), les fichiers CSV avec d'autres jeux de caractères en réel.</div>
+
+<h2 id="a12">12. Sauvegarde et restauration</h2>
+<p>Il y a quatre choses différentes. Elles se trouvent dans Administration, puis Sauvegardes.</p>
+<table><tr><th>Fonction</th><th>Qui</th><th>Ce que c'est</th></tr>
+<tr><td>Copies sur cet appareil</td><td>Admin, SuperUser, Inventaire, SecurityOfficer pour voir ; Admin pour remettre</td><td>Une copie rapide des articles et stocks, gardée sur l'appareil seulement. Une par jour, plus une juste avant une restauration, un import ou un effacement. Les 3 dernières sont gardées. Elle disparaît si on vide le navigateur ou si on se déconnecte.</td></tr>
+<tr><td>Sauvegarde complète</td><td>Admin</td><td>Un fichier ZIP avec tout l'environnement : articles (supprimés compris), stock, journal, magasins, prix, sessions d'inventaire, réglages. Sans les personnes. Photos en option (fichier beaucoup plus gros). Impossible hors ligne.</td></tr>
+<tr><td>Remettre depuis un fichier</td><td>Admin</td><td>Remet les articles et leurs stocks comme dans une sauvegarde.</td></tr>
+<tr><td>Restauration exacte</td><td>SuperAdmin</td><td>Remplace tout par le contenu d'une sauvegarde complète, exactement comme ce jour-là.</td></tr></table>
+<h3>Faire une sauvegarde complète</h3>
+<p>Bouton « Sauvegarde complète ». Le fichier s'appelle <code>ENV_jsonfull_AAAAMMJJ-HHMM.json.zip</code> (par exemple <code>PROD_jsonfull_20261015-0930.json.zip</code>) : l'environnement, la date et l'heure. L'application contrôle le fichier avant de dire « terminée ». Elle conseille une sauvegarde au moins une fois par semaine, et avant toute opération importante. Elle est impossible hors ligne.</p>
+<div class="warn"><b class="t">Range le fichier à l'abri</b>Le fichier contient tout ton stock et le journal (avec les codes des auteurs). Il ne contient ni les personnes, ni leurs adresses.</div>
+<h3>Remettre depuis un fichier (Admin)</h3>
+<ul>
+<li>Les articles du fichier sont remis ; ceux qui n'y sont pas vont à la corbeille.</li>
+<li>Le stock de chaque ligne est ramené à celui du fichier par des mouvements notés « Restauration JSON » : l'historique n'est pas effacé.</li>
+<li>Les demandes ouvertes sont clôturées.</li>
+<li>Une copie de sécurité est faite avant, puis la dernière confirmation demande un code.</li>
+</ul>
+<h3>Restauration exacte (SuperAdmin)</h3>
+<ol class="pas">
+<li>Choisis la sauvegarde complète. Elle doit venir du même environnement que celui où tu te trouves.</li>
+<li>L'application compare l'état actuel et le fichier, et télécharge une copie complète de l'état actuel.</li>
+<li>Tape le code de confirmation demandé. Avant une action grave, l'application te fait taper un code pour éviter un clic par erreur ; ce n'est pas un mot de passe et il ne protège pas contre une personne mal intentionnée.</li>
+<li>Le service d'envoi remplace articles, journal, magasins, prix, inventaires, réglages et imports. Les personnes ne sont pas touchées.</li>
+<li>Tous les appareils vident ensuite leur copie locale et se resynchronisent.</li>
+</ol>
+<div class="bad"><b class="t">Ce qui a été fait depuis la date de la sauvegarde disparaît</b>Si l'écran dit « Restauration exacte INTERROMPUE - état mélangé », refais la restauration avec le <b>même</b> fichier.</div>
+<div class="nv"><b class="t">État de vérification</b>Fait : sauvegarde complète et restauration essayées en DEV réel par le responsable du projet (d'après le tableau de suivi) ; contrôles du fichier couverts par des tests automatiques. Non vérifié : restauration d'un gros environnement, restauration en TEST et en PROD, interruption réelle en cours de route.</div>
+
+<h2 id="a13">13. E-mails</h2>
+<p>Administration, puis E-mails. Les e-mails sont envoyés par un service Google séparé (voir le Guide technique). Tant que son adresse n'est pas saisie dans l'application, rien ne part. Cette adresse se saisit une fois par environnement (Admin), dans « Adresse du service d'envoi ».</p>
+<h3>Les événements</h3>
+<table><tr><th>Événement</th><th>Quand</th></tr>
+<tr><td>Nouvelle demande d'articles</td><td>Une demande est faite</td></tr>
+<tr><td>Demande approuvée ou refusée</td><td>Une décision est prise</td></tr>
+<tr><td>Réception enregistrée</td><td>Une réception est saisie</td></tr>
+<tr><td>Demande clôturée</td><td>Une demande est fermée</td></tr>
+<tr><td>Article sous son seuil de commande</td><td>Le stock passe sous le seuil</td></tr>
+<tr><td>Articles à commander (résumé)</td><td>Après un import ou une mise à jour du système externe</td></tr>
+<tr><td>Inventaire terminé</td><td>Une session se termine</td></tr></table>
+<p>Pour chaque événement, un Admin coche « envoyer », puis choisit qui reçoit : des rôles, des personnes précises, et pour certains événements la personne qui a fait la demande. Il peut aussi changer le sujet et le texte du message.</p>
+<h3>Les envois planifiés</h3>
+<p>Un rapport part à heure fixe (chaque jour, semaine ou mois) : articles à commander, demandes en cours, péremptions à traiter. Il faut activer le <b>déclencheur</b> (vérification toutes les heures ou toutes les 30 minutes). Il est <b>unique pour DEV, TEST et PROD</b> : l'arrêter dans un environnement l'arrête pour les trois. Le bouton « Envoyer maintenant » déclenche un envoi à la demande.</p>
+<h3>Essai et journal</h3>
+<p>« Envoyer un test » envoie un message à ta propre adresse. « Journal des e-mails » liste les envois (sans adresses).</p>
+<h3>Nettoyer le journal</h3>
+<ul>
+<li>Nettoyage manuel (Admin) : 1 mois, 3 mois, 6 mois, 12 mois ou 3 ans. En dessous de 30 jours, c'est refusé.</li>
+<li>« Tout supprimer » : <b>réservé au SuperAdmin</b>, avec code de confirmation. Pense à exporter le journal avant. Une ligne de trace reste.</li>
+<li>Nettoyage automatique (Admin) : « Garder le journal des e-mails pendant » 1, 3, 6 ou 12 mois, ou « Toujours ».</li>
+</ul>
+<h3>Bon à savoir</h3>
+<ul>
+<li>Le SecurityOfficer voit tout en lecture seule.</li>
+<li>Les e-mails peuvent arriver dans les indésirables.</li>
+<li>Le compte Google qui envoie a un quota quotidien. Quand il est presque épuisé, le service s'arrête avant la limite.</li>
+</ul>
+<div class="nv"><b class="t">État de vérification</b>Fait : e-mail de test, journal, nettoyage et diagnostic essayés en DEV réel. Non vérifié : e-mails automatiques (demande, décision, réception) en réel, envois planifiés et déclencheur, comportement près du quota, dans TEST et PROD.</div>
+
+<h2 id="a14">14. Gestion des personnes</h2>
+<p>Administration, puis Utilisateurs (Admin et SecurityOfficer). Chaque environnement a sa propre liste de personnes. La liste montre toutes les personnes, sans filtre sur l'état, avec une pastille verte « Actif » ou grise « Retiré » (la couleur est toujours accompagnée du mot). Un champ de recherche aide à en trouver une. La date de première et de dernière connexion s'affiche dans la fiche de la personne (« connexion enregistrée »), jamais dans la liste ; ce n'est pas une preuve de présence.</p>
+<h3>Ajouter une personne</h3>
+<p>Bouton « Ajouter une personne ». Remplis :</p>
+<ul>
+<li><b>E-mail</b> : l'adresse de la personne.</li>
+<li><b>Nom</b> : 1 à 80 caractères.</li>
+<li><b>Code</b> : l'application propose u001, u002, etc. Tu peux en saisir un autre : lettres minuscules, chiffres, arobase, virgule, tiret bas, plus et tiret ; de 1 à 150 caractères. Le code est gardé tel quel et ne change jamais. Il est inscrit dans le journal à la place de l'adresse.</li>
+<li><b>Alias</b> : le nom affiché (1 à 40 caractères). Par défaut, le prénom.</li>
+<li><b>Rôles</b> : au moins un.</li>
+</ul>
+<p>L'application écrit la fiche, puis l'annuaire, puis l'accès en dernier. Si quelque chose s'interrompt, refaire la même action reprend où elle s'était arrêtée. Puis dis à la personne de faire la « première fois » (partie 3).</p>
+<h3>Règles à connaître</h3>
+<ul>
+<li>L'Admin donne et retire tous les rôles, y compris SuperAdmin (qui entraîne Admin).</li>
+<li>Personne ne se retire soi-même, et un Admin ne peut pas retirer son propre rôle Admin.</li>
+<li>Il reste toujours au moins un Admin.</li>
+<li>Le SecurityOfficer ne gère que les personnes qui ont les rôles Opérateur, Inventaire ou Lecteur. Il ne supprime aucune fiche et ne change pas ses propres rôles.</li>
+<li>Un code déjà utilisé, même s'il a été anonymisé, ne peut pas être donné à une autre personne.</li>
+<li>L'annuaire (code et alias) est lisible par toutes les personnes qui ont accès et une adresse vérifiée.</li>
+</ul>
+<h3>Retirer l'accès (réversible)</h3>
+<p>Sur la fiche : « Retirer l'accès (réversible) ». La personne ne peut plus se connecter dans cet environnement. Son code, son nom et son alias sont gardés. Si un retrait a été interrompu, le bouton « Retrait à terminer » le refait.</p>
+<h3>Réactiver</h3>
+<p>Sur la fiche d'une personne retirée : « Réactiver ». On peut aussi « Ajouter une personne » avec la même adresse : l'application propose de réactiver la fiche retirée (son nom, son alias et ses rôles sont alors remplacés par ceux du formulaire).</p>
+<h3>Supprimer cette personne (Admin, irréversible)</h3>
+<p>Sur la fiche : « Supprimer cette personne ». C'est l'anonymisation, dans l'environnement où tu te trouves. L'application supprime l'accès, la fiche (le seul lien entre l'adresse et le code) et la ligne de connexion, puis l'alias de l'annuaire devient « &lt;code&gt; - anonymise ». Le code ne sera plus jamais donné. Les lignes du journal restent, avec le code seul. L'action demande un code de confirmation. Ensuite, <b>si la personne n'a plus de fiche dans aucun des trois environnements</b>, son compte de connexion est supprimé aussi ; sinon il est conservé, car la personne existe encore ailleurs. Si l'opération est interrompue, un message dit à quelle étape : rouvre la fiche et appuie de nouveau sur « Supprimer cette personne », ou utilise le bouton « Terminer » de la rubrique « Anonymisation à terminer ».</p>
+<h3>Supprimer un compte de connexion seul (Admin, irréversible)</h3>
+<p>Bouton « Supprimer un compte de connexion » en bas de la liste, pour une adresse saisie à la main. Le compte de connexion est commun aux trois environnements. Il ne peut être supprimé que si l'adresse n'a plus de fiche ni d'accès dans <b>aucun</b> des trois. Sinon le service refuse et nomme les environnements concernés. Tu ne peux pas supprimer ton propre compte. L'adresse saisie n'est écrite nulle part dans la base. Le bouton « Diagnostic des autorisations du script » vérifie que le service d'envoi a bien accès à la base (« Acces a la base : ok »).</p>
+<div class="nv"><b class="t">État de vérification</b>Fait : l'ajout, l'anonymisation et la suppression d'un compte de connexion ont été essayés en DEV réel (une adresse inscrite puis anonymisée puis supprimée). Les règles et les enchaînements (dont le retrait et la reprise après interruption) sont couverts par des tests automatiques. Non vérifié : retrait d'accès et réactivation en réel, rôle SecurityOfficer en réel, le même parcours dans TEST et PROD, le cas d'une adresse qui a déjà un compte de connexion mais pas de fiche.</div>
+
+<h2 id="a15">15. Les environnements DEV, TEST et PROD</h2>
+<table><tr><th></th><th>DEV</th><th>TEST</th><th>PROD</th></tr>
+<tr><td>Rôle</td><td>Essayer les nouveautés</td><td>Vérifier avant la mise en service</td><td>Travail réel</td></tr>
+<tr><td>Données</td><td>Fictives</td><td>Fictives</td><td>Réelles</td></tr>
+<tr><td>Couleur de l'icône</td><td>Violette</td><td>Orange</td><td>Normale</td></tr>
+<tr><td>Barre colorée en haut</td><td>Oui</td><td>Oui</td><td>Non</td></tr></table>
+<ul>
+<li>Les trois utilisent la même base, mais chacun a ses propres données, ses propres personnes et ses propres accès.</li>
+<li>Le compte de connexion (adresse et mot de passe) est le même partout. Tes rôles se donnent séparément.</li>
+<li>Un fichier de sauvegarde d'un environnement ne se restaure pas dans un autre.</li>
+<li>Le numéro d'application s'affiche avec le nom de l'environnement, sauf en PROD.</li>
+</ul>
+<p>La PROD reçoit une application déjà éprouvée en TEST (voir le Guide technique).</p>
+<div class="nv"><b class="t">État de vérification</b>Fait : séparation des données par environnement testée automatiquement ; DEV utilisé en réel. Non vérifié : TEST et PROD ne sont pas encore publiés au moment de l'écriture.</div>
+
+<h2 id="a16">16. Hors ligne et synchronisation</h2>
+<ul>
+<li>L'application se synchronise toute seule environ toutes les 15 secondes, quand l'écran est visible.</li>
+<li>Hors ligne, tu peux continuer : les modifications attendent sur l'appareil et partent au retour du réseau. L'en-tête indique l'état.</li>
+<li>La sauvegarde complète, la restauration exacte et l'envoi d'e-mails demandent du réseau.</li>
+<li><b>Mise en veille</b> : après un moment sans toucher l'écran, la caméra se coupe (60 secondes par défaut), puis l'application s'endort (5 minutes par défaut). Touche l'écran pour reprendre. Les délais se règlent dans Administration, puis Mise en veille.</li>
+<li><b>Nouvelle version</b> : l'application détecte qu'une nouvelle version est publiée et propose de recharger. Elle se recharge seule après 2 minutes d'inactivité.</li>
+<li>Une ligne refusée par le serveur (droits) reste marquée sur l'appareil ; « Mon compte » permet de recharger la copie locale du journal.</li>
+</ul>
+<div class="nv"><b class="t">État de vérification</b>Fait : file d'attente et synchronisation couvertes par des tests sans réseau réel ; synchronisation en ligne vue en DEV réel. Non vérifié : une longue période hors ligne sur téléphone, le rechargement automatique après une nouvelle version, la reprise après une coupure en cours d'envoi, l'installation sur l'écran d'accueil.</div>
+
+<h2 id="a17">17. Copie locale et changement de personne sur un même appareil</h2>
+<p>L'appareil garde une copie locale des articles, du journal et des modifications pas encore envoyées, pour chaque environnement. Cette copie appartient à la personne qui s'est connectée. L'application note le <b>code</b> du propriétaire (jamais l'adresse).</p>
+<table><tr><th>Situation</th><th>Ce qui se passe</th></tr>
+<tr><td>Tu te déconnectes toi-même (« Se déconnecter » dans Mon compte)</td><td>La copie locale est effacée. S'il reste des modifications non envoyées, l'application demande de confirmer : elles seraient perdues.</td></tr>
+<tr><td>Ta session expire sans que tu te déconnectes</td><td>La copie est gardée, avec ses modifications. La même personne les retrouve en se reconnectant.</td></tr>
+<tr><td>Une autre personne se connecte sur cet appareil alors qu'une copie existe</td><td>L'écran « Copie locale d'une autre personne » apparaît. Rien n'est envoyé ni chargé tant qu'elle n'a pas répondu.</td></tr></table>
+<p>Sur cet écran, deux choix :</p>
+<ul>
+<li><b>Effacer et continuer</b> : vide la copie de cet environnement, puis continue avec la nouvelle personne. Si des modifications n'étaient pas envoyées, une confirmation les annonce.</li>
+<li><b>Annuler (me déconnecter)</b> : te déconnecte sans rien effacer. La copie reste à son propriétaire.</li>
+</ul>
+<div class="warn"><b class="t">Conseil</b>Sur un appareil partagé, déconnecte-toi toujours avec « Se déconnecter » en fin de travail, après avoir laissé l'application envoyer ses modifications.</div>
+<div class="nv"><b class="t">État de vérification</b>Fait : le marqueur du propriétaire est écrit et testé automatiquement. Non vérifié : un essai réel à deux personnes sur le même téléphone. Quand une session expire sans déconnexion, la copie reste sur l'appareil, lisible par les outils du navigateur, jusqu'à la prochaine déconnexion volontaire ou jusqu'à ce qu'une autre personne se connecte et choisisse d'effacer.</div>
+
+<h2 id="a18">18. Autres écrans utiles</h2>
+<ul>
+<li><b>Rapports</b> : articles à commander, valeur du stock, articles dormants, écarts depuis un repère externe, mouvements par motif, inventaires, transferts, demandes, activité par personne. La liste dépend du rôle.</li>
+<li><b>Péremptions</b> : lignes périmées ou proches de leur date ; l'Admin règle l'horizon en jours.</li>
+<li><b>Étiquettes</b> : choix des articles, aperçu, impression d'étiquettes avec code-barres.</li>
+<li><b>Magasins</b> (Admin) : créer et ranger les magasins.</li>
+<li><b>Synchro externe</b> : dernier import et dernière mise à jour du système externe.</li>
+<li><b>État du système</b> : numéro, environnement, compte, rôles, dernière synchronisation.</li>
+<li><b>Zone réservée</b> (repliée, en rouge dans l'Administration) : « Tout effacer » (Admin) envoie tous les articles à la corbeille après une sauvegarde ; « Suppression complète (serveur) » (SuperAdmin) supprime définitivement articles, journal, magasins et photos de l'environnement. Ne l'utilise jamais sans avoir fait une sauvegarde complète.</li>
+</ul>
+<div class="nv"><b class="t">État de vérification</b>Fait : écrans écrits, testés sans navigateur pour les calculs. Non vérifié : ces écrans n'ont pas été essayés un par un en réel dans cette édition ; les impressions d'étiquettes ne sont pas vérifiées sur une vraie imprimante.</div>
+
+<h2 id="a19">19. Quand quelque chose ne va pas</h2>
+<table><tr><th>Symptôme</th><th>Piste</th></tr>
+<tr><td>Je ne reçois pas l'e-mail du premier mot de passe</td><td>Regarde les indésirables. Vérifie l'adresse. Redemande avec « Recevoir mon lien ».</td></tr>
+<tr><td>« Accès refusé : compte non autorisé »</td><td>Ta fiche n'existe pas ou n'est pas active dans cet environnement. Contacte un administrateur.</td></tr>
+<tr><td>Je ne vois pas un bouton</td><td>Ton rôle ne l'autorise pas (partie 4).</td></tr>
+<tr><td>L'en-tête dit hors ligne</td><td>Pas de réseau. Tes modifications attendent sur l'appareil.</td></tr>
+<tr><td>Une saisie a été « refusée par le serveur »</td><td>Droits insuffisants au moment de l'envoi. Préviens un administrateur.</td></tr>
+<tr><td>Aucun e-mail ne part</td><td>L'adresse du service d'envoi n'est pas saisie dans cet environnement (Administration, E-mails), ou l'événement n'est pas coché.</td></tr>
+<tr><td>Les envois planifiés ne partent pas</td><td>Le déclencheur est inactif : l'activer.</td></tr>
+<tr><td>« Diagnostic » dit que la base est refusée</td><td>Le compte qui a installé le service d'envoi n'est pas propriétaire du projet : voir le Guide technique.</td></tr>
+<tr><td>L'écran ne change pas après une mise à jour</td><td>Recharge la page, ou accepte la proposition de nouvelle version.</td></tr></table>
+
+<h2 id="a20">20. Ce qui est vérifié, ce qui ne l'est pas</h2>
+<div class="fait"><b class="t">Constaté en réel dans DEV (d'après le tableau de suivi du 18/10/2026)</b>Connexion, publication sur le site, synchronisation, création d'article, import d'un fichier, demande suivie d'une réception, e-mail de test, journal des e-mails, nettoyage, « Tout supprimer » réservé au SuperAdmin, diagnostic des autorisations, sauvegarde complète et restauration, suppression d'un compte de connexion.</div>
+<div class="fait"><b class="t">Couvert par des tests automatiques sans réseau réel</b>Identité et rôles, articles, mouvements, photos, import, e-mails, sauvegardes, vérification d'adresse, adresses par environnement, règles de la base (évaluateur maison), service d'e-mails (avec doublures), outil de publication.</div>
+<div class="nv"><b class="t">Non vérifié</b>
+<ul>
+<li>Téléphone réel : caméra, scanner de codes-barres, installation sur l'écran d'accueil, photos.</li>
+<li>Inventaires en conditions réelles, à plusieurs.</li>
+<li>E-mails automatiques et envois planifiés.</li>
+<li>Les sites TEST et PROD (pas encore publiés).</li>
+<li>Essai réel de chaque rôle.</li>
+<li>Impression d'étiquettes.</li>
+<li>Les règles de la base n'ont pas été éprouvées par une personne extérieure.</li>
+</ul></div>
+</main></body></html>

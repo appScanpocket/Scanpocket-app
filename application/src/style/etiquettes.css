@@ -1,0 +1,13 @@
+/* Etiquettes (reprise de l'application existante) : l'etiquette, le formulaire, l'impression en grille */
+.lab .lcm{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.lab{position:relative;box-sizing:border-box;border:.2mm dashed #888;padding:1.5mm;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#000;break-inside:avoid;page-break-inside:avoid}
+.lab .lt{font:700 3.2mm/1.15 Arial,sans-serif;max-height:7.4mm;overflow:hidden}
+.lab .ls{font:2.6mm/1.2 Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab .lb{flex:1;min-height:6mm;margin:1mm 0 .5mm}
+.lab .lcd{font:2.8mm/1 monospace;text-align:center;letter-spacing:.3mm}
+@media print{body.imprime #zimp.grille{display:grid;grid-template-columns:repeat(var(--cols),max-content);justify-content:start}@page{margin:8mm}}
+.lmodes{display:grid;gap:4px;margin-bottom:8px}.lchk{display:flex;gap:8px;align-items:center;font-weight:400;margin:0}.lchk input,.lopts input,.ltout input,.lrow>input:first-child{width:auto;min-height:0;margin:0}
+.lopts{display:flex;gap:14px;flex-wrap:wrap}.lopts .lchk{margin-bottom:6px}
+.ltout{display:flex;gap:8px;align-items:center;font-weight:700;margin:8px 0 0;padding:6px 8px;border:1px solid var(--line);border-radius:10px 10px 0 0;background:color-mix(in srgb,var(--line) 40%,var(--card))}.ltout small{font-weight:400;color:var(--mute)}
+#labl{max-height:30vh;overflow:auto;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;margin:0 0 6px}
+.lrow{gap:8px;align-items:center;font-weight:400;padding:6px 8px}.lrow>input[data-n]{width:54px;text-align:center;margin:0;flex:none}

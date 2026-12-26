@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scanpocket 1.0 - Guide technique</title>
+<style>
+:root{--ink:#14213D;--line:#B9C2D3;--mute:#5B6678;--ok:#DDF4E4;--okb:#1b7f3b;--warn:#FFF1B8;--warnb:#C98A00;--bad:#FBDDDA;--badb:#B3261E;--clair:#EEF4FF;--clairb:#0b57d0}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:#EEF1F5}
+header{background:var(--ink);color:#fff;padding:22px 32px}
+header h1{margin:0 0 4px;font-size:24px}
+header p{margin:0;color:#c9d2e6}
+main{max-width:1000px;margin:0 auto;padding:20px 20px 60px}
+h2{margin:34px 0 8px;font-size:21px;border-bottom:2px solid var(--line);padding-bottom:4px}
+h3{margin:20px 0 6px;font-size:16px}
+p,li{max-width:85ch}
+nav.toc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 18px;margin:14px 0}
+nav.toc ol{margin:6px 0;padding-left:22px;columns:2;column-gap:30px}
+nav.toc a{color:var(--clairb);text-decoration:none}
+.clair,.fait,.warn,.bad,.nv{border-radius:6px;padding:10px 14px;margin:10px 0}
+.clair{background:var(--clair);border-left:4px solid var(--clairb)}
+.fait{background:var(--ok);border-left:4px solid var(--okb)}
+.warn{background:var(--warn);border-left:4px solid var(--warnb)}
+.bad{background:var(--bad);border-left:4px solid var(--badb)}
+.nv{background:#fff;border:1px dashed var(--warnb);border-left:4px solid var(--warnb)}
+.t{display:block;font-weight:700;margin-bottom:2px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:8px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#E4E9F2}
+code{background:#E7EBF2;border-radius:4px;padding:0 4px;font-size:13px}
+pre{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 14px;overflow:auto;font-size:13px;line-height:1.4}
+.src{color:var(--mute);font-size:13px}
+ol.pas li{margin:3px 0}
+</style>
+<style media="print">
+body{background:#fff;font-size:10.5pt}
+header{background:#fff;color:#000;border-bottom:2px solid #000;padding:8px 0}
+header p{color:#333}
+main{max-width:none;padding:0}
+nav.toc ol{columns:1}
+table,pre,.clair,.fait,.warn,.bad,.nv{page-break-inside:avoid}
+h2,h3{page-break-after:avoid}
+a{color:#000;text-decoration:none}
+</style></head><body>
+<header><h1>Scanpocket 1.0 - Guide technique</h1><p>Architecture, règles de la base, service d'e-mails, application, publication, tests, procédures - édition du 18/10/2026</p></header>
+<main>
+<p class="src">Ce guide s'adresse à la personne qui installe, publie et entretient l'application. Il décrit ce qui est dans le code et dans les notes du projet à la date ci-dessus. Les noms, codes et quantités sont fictifs. Aucune clé, aucun mot de passe et aucune adresse de service n'est écrit ici. Ce qui n'a pas pu être vérifié est marqué « non vérifié ». Pour le fonctionnement vu par les utilisateurs, voir le Mode d'emploi ; pour les risques, voir la Note de sécurité.</p>
+
+<nav class="toc"><b>Sommaire</b>
+<ol>
+<li><a href="#g0">Identité et repères</a></li>
+<li><a href="#g1">Vue d'ensemble</a></li>
+<li><a href="#g2">Comptes et services nécessaires</a></li>
+<li><a href="#g3">La base : un projet, trois environnements</a></li>
+<li><a href="#g4">Les règles Firebase</a></li>
+<li><a href="#g5">Code.gs, le service unique</a></li>
+<li><a href="#g6">L'application</a></li>
+<li><a href="#g7">L'outil de publication</a></li>
+<li><a href="#g8">Les tests</a></li>
+<li><a href="#g9">Procédures</a></li>
+<li><a href="#g10">Dépannage</a></li>
+<li><a href="#g11">Limites, risques connus, suite</a></li>
+</ol></nav>
+
+<h2 id="g0">0. Identité et repères</h2>
+<table>
+<tr><th>Élément</th><th>Valeur</th></tr>
+<tr><td>Nom</td><td>Scanpocket, version 1.0 (l'application affiche un numéro précis qui change à chaque publication)</td></tr>
+<tr><td>Dossier du projet</td><td><code>Scanpocket-app</code> (sources dans <code>EnvDev\src</code>, publication dans <code>Publication\</code>, règles dans <code>Firebase\</code>, service d'e-mails dans <code>AppsScript\</code>, outils et tests dans <code>Outils\</code>)</td></tr>
+<tr><td>Sites</td><td>GitHub Pages : la <b>production est à la racine</b> du site (<code>https://appscanpocket.github.io/Scanpocket-app/</code>), TEST dans <code>/test/</code> et DEV dans <code>/dev/</code>. Dans la base, les nœuds restent <code>dev/</code>, <code>test/</code> et <code>prod/</code>.</td></tr>
+<tr><td>Base</td><td>Un projet Firebase (<code>scanpocket-7edc8</code>), une base Realtime Database en Belgique, trois nœuds : <code>dev/</code>, <code>test/</code>, <code>prod/</code></td></tr>
+<tr><td>Service d'e-mails</td><td>Un projet Google Apps Script nommé « Scanpocket », un seul fichier <code>Code.gs</code> pour les trois environnements</td></tr>
+<tr><td>État à la date du guide</td><td>DEV publié et utilisé en réel ; TEST et PROD pas encore publiés ; Code.gs déployé et essayé en DEV (le fichier du dépôt peut être plus récent que celui déployé : à comparer avant d'affirmer qu'il est à jour)</td></tr>
+</table>
+
+<h2 id="g1">1. Vue d'ensemble</h2>
+<div class="clair"><b class="t">Pas de serveur à nous</b>L'application est un ensemble de fichiers statiques servis par GitHub Pages. Le navigateur parle directement à deux services de Google : l'authentification (Firebase Authentication, par son interface REST) et la base (Realtime Database, par son interface REST). Un troisième élément, <code>Code.gs</code>, tourne chez Google (Apps Script) et sert à ce que le navigateur ne peut pas faire seul : envoyer des e-mails, restaurer, supprimer un compte de connexion.</div>
+<table>
+<tr><th>Élément</th><th>Rôle</th><th>Parle à</th></tr>
+<tr><td>Navigateur (application)</td><td>Écrans, copie locale, file d'attente hors ligne</td><td>Authentification, base (avec le jeton de la personne), Code.gs (avec le même jeton)</td></tr>
+<tr><td>Firebase Authentication</td><td>Compte de connexion (adresse + mot de passe), vérification d'adresse, jeton</td><td>-</td></tr>
+<tr><td>Realtime Database</td><td>Toutes les données, protégées par les règles</td><td>-</td></tr>
+<tr><td>Code.gs (Apps Script)</td><td>Vérifie le jeton, relit les rôles dans la base, envoie les e-mails, restaure, nettoie, supprime un compte</td><td>Authentification (vérification du jeton, suppression de compte), base (avec les droits du compte propriétaire), messagerie Google</td></tr>
+<tr><td>GitHub Pages</td><td>Héberge les trois sites</td><td>-</td></tr>
+<tr><td>Outil de publication (sur le PC)</td><td>Prépare, transfère et envoie les fichiers</td><td>GitHub (par Git)</td></tr>
+</table>
+<p>Le flux d'une action : la personne agit, l'application écrit dans la base avec son jeton, les règles acceptent ou refusent. Pour un e-mail, l'application prévient Code.gs (action <code>notify</code>), qui relit l'événement dans la base et envoie les messages.</p>
+<div class="nv"><b class="t">État de vérification</b>Fait : schéma relu dans le code (application, règles, Code.gs). Non vérifié : aucun essai de charge ; le comportement avec beaucoup de personnes en même temps n'est pas connu.</div>
+
+<h2 id="g2">2. Comptes et services nécessaires</h2>
+<table>
+<tr><th>Service</th><th>Pour quoi</th><th>Remarques</th></tr>
+<tr><td>GitHub (dépôt <code>appScanpocket/Scanpocket-app</code>)</td><td>Héberge le code publié et les sites (Pages)</td><td>Formule gratuite. L'identité Git utilisée par l'outil est une adresse « noreply » de GitHub, jamais une adresse personnelle.</td></tr>
+<tr><td>Firebase (projet <code>scanpocket-7edc8</code>)</td><td>Authentification par e-mail et mot de passe ; Realtime Database en Belgique</td><td>Pas de sauvegarde automatique avec la formule gratuite : l'application fournit sa sauvegarde complète.</td></tr>
+<tr><td>Google Apps Script (projet « Scanpocket »)</td><td>Code.gs : e-mails, restauration, nettoyage, suppression de compte</td><td>Le compte Google qui le déploie doit être <b>propriétaire</b> du projet Firebase ET du projet Apps Script. Quota quotidien d'e-mails du compte.</td></tr>
+<tr><td>Node.js et Git sur le PC de publication</td><td>Assembler, tester, publier</td><td>Aucune bibliothèque à installer pour l'outil. Les tests n'ont pas besoin de navigateur (un seul fichier d'essai visuel en demande un).</td></tr>
+</table>
+<div class="nv"><b class="t">État de vérification</b>Fait : ces services sont ceux utilisés en DEV réel. Non vérifié : les limites exactes des formules gratuites (quotas de lecture et d'écriture de la base, trafic GitHub Pages) n'ont pas été contrôlées pour cette édition ; à relire sur les pages officielles des fournisseurs.</div>
+
+<h2 id="g3">3. La base : un projet, trois environnements</h2>
+<p>Il y a une seule base. Tout est rangé sous un premier nœud qui est le nom de l'environnement. La racine est fermée à tout le monde. L'application lit le nom de l'environnement dans son fichier <code>config.js</code> (champ <code>name</code>) et préfixe toutes ses adresses (fonction <code>cheminEnv()</code> du fichier <code>socle\donnees.js</code>). Le service Code.gs reçoit le nom dans chaque requête et n'accepte que <code>dev</code>, <code>test</code> et <code>prod</code>.</p>
+<h3>Ce que contient chaque environnement</h3>
+<table>
+<tr><th>Nœud sous <code>&lt;env&gt;/</code></th><th>Contenu</th></tr>
+<tr><td colspan="2"><b>Identité (séparée par environnement)</b></td></tr>
+<tr><td><code>personnes/&lt;code&gt;</code></td><td>Fiche : nom, rôles, clé d'adresse, état (actif ou retiré), date et auteur de la dernière écriture</td></tr>
+<tr><td><code>annuaire/&lt;code&gt;</code></td><td>Alias affiché et état (actif, retiré, anonymisé). Lisible par toute personne ayant accès.</td></tr>
+<tr><td><code>acces/&lt;clé d'adresse&gt;</code></td><td>Pointeur : donne le code de la personne. Sa présence ouvre la porte d'entrée.</td></tr>
+<tr><td colspan="2"><b>Données</b></td></tr>
+<tr><td><code>items</code>, <code>prix</code>, <code>images</code>, <code>magasins</code></td><td>Articles, prix, photos et miniatures, magasins</td></tr>
+<tr><td><code>mouvements</code></td><td>Journal (une ligne par mouvement ou par étape d'une demande)</td></tr>
+<tr><td><code>inventaires</code></td><td>Sessions d'inventaire</td></tr>
+<tr><td><code>connexions/&lt;code&gt;</code></td><td>Première et dernière connexion de la personne (champs <code>premiere</code> et <code>derniere</code>), avec l'heure du serveur. Affichées dans la fiche de la personne, jamais dans la liste. Supprimé quand la personne est supprimée ; non touché par la restauration exacte.</td></tr>
+<tr><td><code>reglages</code>, <code>meta</code>, <code>ext</code></td><td>Réglages (péremption, photos) ; repères (date de purge, dernière sauvegarde) ; journal des imports</td></tr>
+<tr><td colspan="2"><b>E-mails</b></td></tr>
+<tr><td><code>mailrules</code></td><td>Règles par événement, envois planifiés, durée de conservation</td></tr>
+<tr><td><code>emails</code>, <code>emailsent</code></td><td>Journal des envois ; compteurs anti-doublon. Écrits uniquement par Code.gs.</td></tr>
+</table>
+<ul>
+<li>La <b>clé d'adresse</b> est l'adresse en minuscules dont chaque point est remplacé par une virgule, avec seulement les caractères lettres minuscules, chiffres, arobase, virgule, tiret bas, plus et tiret (1 à 768 caractères). Le même calcul est fait dans l'application, dans les règles et dans Code.gs.</li>
+<li>Le <b>code</b> d'une personne est libre, avec les mêmes caractères (1 à 150). L'application propose u001, u002... Il est figé et jamais réattribué, même après anonymisation.</li>
+<li>Il n'y a <b>pas de nœud d'audit</b>. Seuls restent, dans la fiche, la date et le code de l'auteur de la dernière écriture.</li>
+<li>Le compte de connexion (Firebase Authentication) est <b>unique</b> pour les trois environnements ; l'accès se donne par environnement.</li>
+<li>L'adresse d'une personne n'existe dans la base que sous forme de clé : dans <code>acces/</code> (nom du nœud) et dans le champ <code>cle</code> de la fiche. Elle disparaît quand la personne est supprimée (anonymisation).</li>
+</ul>
+<h3>Premier Admin d'un environnement vide</h3>
+<p>La première fiche se saisit à la main dans la console Firebase, en JSON, dans trois nœuds : <code>&lt;env&gt;/personnes</code>, <code>&lt;env&gt;/annuaire</code>, <code>&lt;env&gt;/acces</code>. La fiche doit contenir le rôle <code>admin</code> à <code>true</code> (les règles exigent que <code>superadmin</code> s'accompagne de <code>admin</code> dans la même fiche). C'est à répéter pour chaque environnement.</p>
+<div class="nv"><b class="t">État de vérification</b>Fait : le premier Admin a été créé dans les trois nœuds <code>dev/</code>, <code>test/</code>, <code>prod/</code> par le responsable du projet (d'après le tableau de suivi). Non vérifié : TEST et PROD n'ont pas été utilisés en réel.</div>
+
+<h2 id="g4">4. Les règles Firebase</h2>
+<h3>Principes</h3>
+<ol>
+<li><b>Tout est refusé par défaut</b> à la racine. Seuls les nœuds sous <code>dev</code>, <code>test</code> et <code>prod</code> sont ouverts, selon les règles ci-dessous.</li>
+<li><b>Une porte d'entrée unique</b> pour toute lecture et toute écriture : jeton avec adresse vérifiée, pointeur <code>acces/&lt;ma clé&gt;</code> présent, fiche <code>personnes/&lt;mon code&gt;</code> portant ma clé, état actif. Le champ <code>by</code> de toute écriture doit être mon code.</li>
+<li><b>Le droit d'écrire s'exprime au niveau de la fiche</b>, jamais du nœud entier, et les conditions portent sur la nouvelle valeur. Seul le SuperAdmin peut supprimer un nœud entier.</li>
+<li><b>Le journal est figé</b> : une ligne s'écrit une fois ; ensuite seul son auteur peut la renvoyer à l'identique (synchronisation). Des repères de synchronisation peuvent s'ajouter.</li>
+<li><b>Champs listés</b> : un champ non prévu est refusé (sauf la fiche d'article, ouverte : seuls <code>t</code>, <code>by</code>, <code>cb</code>, <code>db</code> sont contrôlés).</li>
+</ol>
+<h3>Les 8 rôles</h3>
+<table>
+<tr><th>Rôle</th><th>Ce que les règles lui permettent (en plus de lire le stock)</th></tr>
+<tr><td>superadmin</td><td>Implique admin (la fiche doit avoir les deux). Seul à supprimer un nœud entier (articles, journal, inventaires, prix, photos, imports, magasins) et à écrire <code>meta/purgeAt</code>.</td></tr>
+<tr><td>admin</td><td>Gère les personnes et tous leurs rôles ; magasins, réglages, règles d'e-mails ; tout ce que fait superuser. Ne peut pas retirer son propre rôle admin ni se mettre « retiré ».</td></tr>
+<tr><td>securityofficer</td><td>Crée, modifie, retire des personnes dont les rôles sont dans {operateur, inventaire, lecteur}, avant et après. Ne supprime aucune fiche. Lit les personnes, <code>ext</code>, les règles d'e-mails et le journal des e-mails.</td></tr>
+<tr><td>superuser</td><td>Écrit articles, prix, photos, inventaires ; tous les types de lignes du journal ; lit prix et imports. Ne gère pas les personnes.</td></tr>
+<tr><td>finance</td><td>Lit les prix. N'écrit rien.</td></tr>
+<tr><td>inventaire</td><td>Journal : entrée, sortie, inventaire, demande, modification de sa demande.</td></tr>
+<tr><td>operateur</td><td>Journal : entrée, sortie, demande, modification de sa demande, réception de sa demande approuvée.</td></tr>
+<tr><td>lecteur</td><td>Lecture seule.</td></tr>
+</table>
+<p>Une fiche a au moins un rôle. Toute personne active lit : articles, journal, magasins, réglages, repères, photos, inventaires, annuaire.</p>
+<h3>Le journal (<code>mouvements</code>)</h3>
+<table>
+<tr><th>Type</th><th>Delta</th><th>Qui</th><th>Condition</th></tr>
+<tr><td>entree</td><td>&gt; 0</td><td>admin, superuser, inventaire, operateur</td><td></td></tr>
+<tr><td>sortie</td><td>&lt; 0</td><td>idem</td><td></td></tr>
+<tr><td>inventaire</td><td>libre</td><td>admin, superuser, inventaire</td><td>saisie = nombre</td></tr>
+<tr><td>demande</td><td>0</td><td>admin, superuser, inventaire, operateur</td><td>saisie &gt; 0</td></tr>
+<tr><td>modification</td><td>0</td><td>idem, et l'auteur de la demande</td><td>la demande existe et n'est pas décidée</td></tr>
+<tr><td>approbation, refus</td><td>0</td><td>admin, superuser</td><td>identifiant = &lt;demande&gt;~d</td></tr>
+<tr><td>cloture</td><td>0</td><td>admin, superuser</td><td>identifiant = &lt;demande&gt;~c</td></tr>
+<tr><td>reception</td><td>&gt; 0 = saisie</td><td>admin, superuser ; operateur auteur de la demande</td><td>demande approuvée, non clôturée</td></tr>
+<tr><td>import</td><td>libre</td><td>admin, superuser</td><td>saisie = nombre</td></tr>
+</table>
+<h3>Les fichiers de règles</h3>
+<ul>
+<li>Dans <code>Firebase\</code> : <code>rules_01_identite.json</code> (identité seule) puis <code>rules_02_lot1.json</code> à <code>rules_02_lot6.json</code>. Les lots sont <b>cumulatifs</b> : le lot 6 contient tout (identité, magasins, réglages, repères, photos, imports, articles, prix, journal, inventaires, e-mails, connexions). C'est lui le fichier courant ; sa publication dans la console n'est pas vérifiée à la date de ce guide.</li>
+<li>Le texte à coller dans la console est <code>rules_02_lot6_console.txt</code>. Sa première ligne donne la date et l'heure de génération, sa dernière ligne dit « fin lot 6 » : si cette dernière ligne manque après copie, le collage est incomplet.</li>
+<li>Pour changer une règle : générer un nouveau fichier cumulatif (<code>Outils\construire_regles_02.js</code>), l'essayer dans le simulateur de la console, le coller seul, et garder le précédent pour revenir en arrière.</li>
+</ul>
+<div class="nv"><b class="t">État de vérification</b>
+<b>Fait</b> : règles relues, lot par lot, par une session de contrôle indépendante (aucun point bloquant) ; tests sans réseau des règles par un évaluateur écrit pour le projet ; test « des tests » qui retire une à une chaque condition et vérifie qu'un test échoue (aucune survivante non justifiée) ; simulateur officiel de la console essayé par le responsable du projet pour l'identité et pour le pire cas du journal (10 lectures, autorisé).<br>
+<b>Non vérifié</b> : l'évaluateur maison n'est pas le moteur de Firebase (il peut différer sur un détail) ; le test réel d'une écriture groupée de plusieurs articles qui doit être refusée en entier si un seul est invalide (guide de test dédié, à faire en DEV) ; seul l'import d'un fichier en DEV réel a montré qu'une écriture groupée valide passe.</div>
+
+<h2 id="g5">5. Code.gs, le service unique</h2>
+<p>Un seul fichier pour les trois environnements. Il est publié comme application web, exécutée « en tant que moi » (le compte propriétaire), accessible à « tout le monde » (anonyme) : <b>la sécurité repose donc sur le jeton envoyé dans chaque requête</b>, pas sur l'adresse du service.</p>
+<h3>Format des requêtes</h3>
+<p>POST, en-tête <code>Content-Type: text/plain;charset=utf-8</code> (évite la pré-requête CORS), corps JSON : <code>action</code>, <code>idToken</code>, <code>env</code> (<code>dev</code>, <code>test</code> ou <code>prod</code>), plus les champs de l'action. Réponse : toujours un objet JSON avec <code>ok</code> ; en cas d'échec, <code>error</code> en français. Une simple visite de l'adresse (GET) renvoie un texte fixe qui prouve seulement que le service répond. L'application n'appelle jamais Code.gs tant qu'aucune adresse n'est saisie dans l'écran E-mails ; il n'y a pas d'adresse par défaut. Le contrat complet est dans <code>Plan\CONTRAT_APPLI_CODEGS.md</code>.</p>
+<h3>Vérification du jeton et de la personne</h3>
+<ol class="pas">
+<li>L'environnement doit être dans la liste blanche (<code>dev</code>, <code>test</code>, <code>prod</code>).</li>
+<li>Le jeton doit avoir la forme d'un JWT (trois segments, 4 Ko au plus), sinon refus sans aucun appel externe.</li>
+<li>Un jeton vérifié il y a moins de 120 secondes n'est pas revérifié (cache).</li>
+<li>Trop d'échecs récents (1000 en 10 minutes, réglable) : un jeton inconnu est refusé sans appel à Google. Cela protège le quota du service, pas sa disponibilité.</li>
+<li>Sinon, Google vérifie le jeton avec la clé d'API du projet (un jeton d'un autre projet est refusé). Le compte ne doit pas être désactivé et l'adresse doit être vérifiée.</li>
+<li>La personne est retrouvée comme le font les règles : <code>acces/&lt;clé&gt;</code> donne le code ; la fiche doit exister, être active et porter cette clé. <b>Les rôles viennent de la base</b>, jamais de la requête.</li>
+<li>Le droit de l'action est contrôlé. Le service ne lit et n'écrit que sous <code>&lt;env&gt;/</code>, avec des chemins construits par une seule fonction qui refuse les caractères interdits.</li>
+</ol>
+<h3>Les 10 actions</h3>
+<table>
+<tr><th>Action</th><th>Qui</th><th>Effet</th></tr>
+<tr><td><code>notify</code></td><td>Personne active (le rôle exigé dépend de l'événement)</td><td>Relit l'événement dans la base, calcule les destinataires, envoie, écrit le journal des envois. Événements : demande, decision, reception, cloture, seuil, resume, inventaire.</td></tr>
+<tr><td><code>test</code></td><td>Admin</td><td>Envoie un message de test à l'adresse du jeton.</td></tr>
+<tr><td><code>sched_now</code></td><td>Admin</td><td>Envoie un envoi planifié tout de suite.</td></tr>
+<tr><td><code>trigger_status</code>, <code>trigger_install</code>, <code>trigger_remove</code></td><td>Admin</td><td>État, installation (toutes les 30 ou 60 minutes) et retrait du déclencheur horaire. Il est unique pour les trois environnements.</td></tr>
+<tr><td><code>clean</code></td><td>Admin ; « tout supprimer » (0 jour) : SuperAdmin</td><td>Supprime du journal des e-mails ce qui a plus de N jours (30 à 3650). 1 à 29 : refusé. Une ligne de trace reste.</td></tr>
+<tr><td><code>restore</code></td><td>SuperAdmin</td><td>Restauration exacte d'une sauvegarde complète (fichier ZIP en base64). Avec <code>simuler</code> : compare sans rien écrire.</td></tr>
+<tr><td><code>diagnostic_auth</code></td><td>Admin</td><td>Renvoie les autorisations du script et dit si l'accès à la base est « ok ».</td></tr>
+<tr><td><code>delete_login</code></td><td>Admin</td><td>Supprime le compte de connexion d'une adresse, seulement si aucune fiche ni pointeur n'existe pour elle dans aucun environnement. Refuse de supprimer son propre compte. Accepte aussi une clé d'adresse avec l'option « seulement s'il ne reste plus de fiche » (utilisée par « Supprimer cette personne »). Écrit une ligne de trace « compte_supprime ».</td></tr>
+</table>
+<h3>La restauration exacte</h3>
+<p>Le fichier doit avoir <code>app = scanpocket</code>, être de format 4, venir du même environnement que la requête, et ses nombres de contrôle doivent correspondre. La validation complète se fait <b>avant</b> toute écriture. Le service remplace sous <code>&lt;env&gt;/</code> exactement les nœuds du fichier (articles, journal, magasins, prix, inventaires, réglages, imports, et photos seulement si le fichier en contient), puis écrit <code>meta/purgeAt</code> : les appareils vident alors leur copie locale. Il ne touche jamais personnes, acces, annuaire, mailrules, emails ni emailsent. Si l'opération s'interrompt, <code>purgeAt</code> n'est pas posé et la réponse liste ce qui a été remplacé ou non : il faut refaire avec le même fichier. Un e-mail de trace part aux personnes ayant le rôle SuperAdmin, Admin ou SecurityOfficer.</p>
+<h3>Autorisations (fichier <code>appsscript.json</code>)</h3>
+<p>Sept droits, tous nécessaires : envoi d'e-mails, appels externes, base Firebase, adresse du compte, déclencheurs, Identity Toolkit, Google Cloud (<code>cloud-platform</code>). Ils se donnent en exécutant la fonction <code>autoriser</code> une fois par le compte propriétaire. Propriétés du script (facultatives) : <code>SITE</code> (adresse du site pour les liens des e-mails), <code>API_KEY</code>, <code>DB_URL</code>, <code>MAX_ECHECS</code>.</p>
+<h3>Historique du fichier</h3>
+<p>Avant chaque nouveau déploiement, le fichier remplacé est copié dans <code>AppsScript\historique_code_gs\</code> sous un nom daté, sans jamais écraser une copie. Ce dossier ne sort jamais en publication.</p>
+<div class="nv"><b class="t">État de vérification</b>
+<b>Fait</b> : 297 vérifications automatiques avec des doublures des services Google (aucune requête réelle) ; relecture indépendante sans point bloquant ; déploiement et essai en DEV réel : e-mail de test, journal, nettoyage (dont « tout supprimer » réservé au SuperAdmin), diagnostic « Acces a la base : ok », restauration, suppression d'un compte de connexion.<br>
+<b>Non vérifié</b> : e-mails automatiques par événement et envois planifiés en réel ; le déclencheur horaire en réel ; le comportement près du quota quotidien d'e-mails ; le refus par trop d'échecs de jeton (testé seulement avec des doublures) ; l'effet réel sur Google d'une suppression de compte pour un jeton déjà émis (le jeton reste valide jusqu'à son expiration, non mesuré).</div>
+
+<h2 id="g6">6. L'application</h2>
+<h3>Organisation du code</h3>
+<table>
+<tr><th>Dossier (sous <code>EnvDev\src</code>)</th><th>Contenu</th></tr>
+<tr><td><code>socle\</code></td><td>Logique : session, rôles, données et synchronisation, journal, demandes, articles, inventaires, photos, import, sauvegardes, e-mails, utilisateurs, propriétaire de la copie locale, veille, mise à jour. Beaucoup de fonctions pures, testables sans navigateur.</td></tr>
+<tr><td><code>composants\</code></td><td>Fonctions qui fabriquent le HTML d'un écran ou d'un bloc (sans accès au réseau).</td></tr>
+<tr><td><code>ecrans\</code></td><td>Branchement : clics, appels à la logique, ouverture des fenêtres. Le fichier <code>appli.js</code> choisit l'écran selon l'état d'accès et porte la constante <code>VERSION</code>.</td></tr>
+<tr><td><code>style\</code>, <code>vendor\</code></td><td>Feuilles de style ; bibliothèque de lecture des codes-barres (html5-qrcode, licence Apache 2.0, avec son fichier de licence).</td></tr>
+</table>
+<p>Le fichier <code>EnvDev\assembler.js</code> assemble tout (les lignes d'inclusion de <code>index.src.html</code>) en <b>un seul</b> <code>EnvDev\index.html</code>. C'est ce fichier, identique pour les trois environnements, qui est publié. Il n'y a ni framework ni étape de compilation. Les fichiers d'import Excel et d'archive ZIP sont lus par du code maison (décompression du navigateur).</p>
+<h3>Ce qui diffère par environnement</h3>
+<p>Seulement trois petits fichiers : <code>config.js</code> (nom de l'environnement, titre, adresse de la base, clé d'API web du projet - une clé publique par conception, qui n'est pas un secret), <code>manifest.json</code> (nom, couleur, icônes) et <code>sw.js</code> (nom du cache du mode hors ligne : <code>scanpocket-&lt;env&gt;-v&lt;n&gt;</code>). Les fichiers de TEST et de PROD sont <b>régénérés</b> à chaque transfert à partir des modèles de DEV : ils ne se modifient jamais à la main.</p>
+<h3>Numéro de l'application</h3>
+<p>La constante <code>VERSION</code> est incrémentée à chaque publication. L'application publiée est relue pour détecter qu'un numéro plus récent existe : elle propose alors de recharger, et se recharge seule après 2 minutes sans activité. Dans les textes, on dit « version 1.0 ».</p>
+<h3>Stockage local</h3>
+<ul>
+<li><b>IndexedDB</b> <code>scanpocket_mvt_&lt;env&gt;</code> : articles (<code>it</code>), copies de sécurité (<code>sn</code>), journal (<code>mv</code>).</li>
+<li><b>localStorage</b> : clés <code>scanpocket_..._v1</code>, avec le suffixe d'environnement pour les données (session, rôles, repères de synchronisation, modifications en attente, file d'e-mails, marqueur du propriétaire de la copie, réglages d'appareil...).</li>
+<li>La session (adresse et jetons) est dans <code>scanpocket_auth_v1</code>. Aucun mot de passe n'est gardé.</li>
+<li>Le jeton est passé dans l'adresse des requêtes à la base (paramètre <code>auth</code>), comme l'exige l'interface REST.</li>
+</ul>
+<h3>Synchronisation et hors ligne</h3>
+<p>Synchronisation automatique toutes les 15 secondes quand l'écran est visible et que l'appareil n'est pas en veille ; aussi au retour du réseau et au retour de l'écran. Les écritures sont mises en file sur l'appareil puis envoyées ; un envoi groupé de plusieurs fiches utilise une requête PATCH. Les lignes refusées par les règles sont gardées et comptées. La synchronisation ne démarre pas tant que l'état d'accès n'est pas « ok » (adresse vérifiée, droits lus) et que la copie locale n'est pas reconnue comme celle de la personne connectée.</p>
+<h3>Connexion</h3>
+<p>Création : <code>accounts:signUp</code> avec un mot de passe aléatoire (24 octets du générateur cryptographique du navigateur, jamais affiché ni gardé), sans session ouverte, puis <code>accounts:sendOobCode</code> de type <code>PASSWORD_RESET</code>. Terminer le lien choisit le mot de passe et marque l'adresse comme vérifiée. Les mots de passe oubliés suivent le même chemin.</p>
+<div class="nv"><b class="t">État de vérification</b>
+<b>Fait</b> : étapes d'identité, articles, mouvements, photos, import, e-mails, sauvegardes, vérification d'adresse et marqueur du propriétaire testées sans navigateur ; DEV utilisé en réel (connexion, synchronisation, articles, import, demandes, réceptions, e-mails de test, sauvegarde, restauration, personnes).<br>
+<b>Non vérifié</b> : aucun test automatique ne pilote un vrai navigateur dans le jeu validé ; téléphone réel (caméra, scanner, installation, mode hors ligne prolongé) ; mise à jour automatique après publication ; accessibilité ; compatibilité entre navigateurs ; le fait que terminer le lien <code>PASSWORD_RESET</code> marque l'adresse comme vérifiée est constaté en DEV réel mais vient du comportement de Google, qu'on ne peut pas prouver par le code.</div>
+
+<h2 id="g7">7. L'outil de publication</h2>
+<p>Lanceur : <code>Outils\__Deployer.cmd</code> (deux tirets bas) qui ouvre le menu <code>Outils\_Deployer.ps1</code> (un tiret bas), lequel pilote le moteur <code>Outils\deployer.js</code> et <code>Outils\depot_git.js</code>. Messages en ASCII pur. Rien ne part sans une confirmation explicite.</p>
+<h3>Le menu</h3>
+<table>
+<tr><th>N°</th><th>Option</th><th>Effet</th></tr>
+<tr><td>1</td><td>État</td><td>Tableau LOCAL / DEV / TEST / PROD (numéro, date, origine) et comparaison avec le site en ligne. Ne modifie rien.</td></tr>
+<tr><td>2</td><td>Préparer une version (numéro + contrôle des sources)</td><td>Choisit le numéro (correction, nouveauté, version majeure, saisie libre). Facultatif : chaque publication prend seule le numéro suivant. N'envoie rien.</td></tr>
+<tr><td>3</td><td>Publier en DEV ou en TEST</td><td>Publication directe des sources avec un nouveau numéro, dans <code>Publication\dev</code> ou <code>Publication\test</code> sur le PC. Les autres environnements ne bougent pas. Option « DEV et TEST » : mêmes sources, même numéro.</td></tr>
+<tr><td>4</td><td>Transférer</td><td>Copie l'application exactement telle qu'elle est publiée dans un environnement d'origine vers un autre. Origine et destination au choix (sauf identiques). Simulation d'abord.</td></tr>
+<tr><td>5</td><td>Envoyer sur GitHub</td><td>Montre la liste exacte des fichiers, demande confirmation, puis commit et envoi par Git.</td></tr>
+<tr><td>6</td><td>Téléverser à la main</td><td>Sans Git : dit quels fichiers glisser sur la page de téléversement de GitHub.</td></tr>
+<tr><td>7</td><td>Revenir en arrière</td><td>Remet une copie de sécurité d'un environnement.</td></tr>
+<tr><td>8</td><td>Fichiers communs</td><td>Manifestes, service worker, icônes.</td></tr>
+<tr><td>9</td><td>Journal</td><td>Lecture seule : qui a fait quoi, quand.</td></tr>
+<tr><td>10</td><td>Vérifier l'installation / premier réglage Git</td><td>Contrôle Node, Git, <code>Publication\</code> et GitHub ; relie le dossier au dépôt.</td></tr>
+<tr><td>11</td><td>Règles Firebase et Code.gs</td><td>Deux guides pas à pas. Le menu ne colle et ne déploie rien lui-même.</td></tr>
+</table>
+<h3>Les 4 niveaux</h3>
+<table>
+<tr><th>Niveau</th><th>Ce que c'est</th><th>Comment on y arrive</th></tr>
+<tr><td>LOCAL</td><td>Les sources du PC, assemblées, ouvertes en localhost. Rien n'est publié.</td><td>Assembler (<code>node EnvDev\assembler.js</code>)</td></tr>
+<tr><td>DEV</td><td>Site d'essai</td><td>Publication directe des sources, ou transfert depuis un autre niveau</td></tr>
+<tr><td>TEST</td><td>Site de vérification avant la mise en service</td><td>Publication directe des sources, ou transfert</td></tr>
+<tr><td>PROD</td><td>Site réel</td><td><b>Uniquement un transfert</b> (en pratique depuis TEST). Jamais depuis les sources. Il faut taper le mot PROD.</td></tr>
+</table>
+<ul>
+<li>Le <b>transfert est libre</b> entre environnements (origine et destination au choix, sauf identiques), mais le menu affiche un avertissement en cas de rétrogradation ou de passage de DEV à PROD sans passer par TEST.</li>
+<li>Au transfert, <code>index.html</code> est identique octet pour octet ; <code>config.js</code>, <code>manifest.json</code> et <code>sw.js</code> de la destination sont <b>régénérés</b> à partir des modèles de DEV. Une substitution qui ne trouve pas exactement une occurrence arrête l'opération.</li>
+<li><b>Liste blanche</b> : seuls <code>index.html</code>, <code>config.js</code>, <code>manifest.json</code>, <code>sw.js</code> de chaque environnement et les icônes sortent. Jamais les données, les plans, les outils, les règles, le service d'e-mails, ni un fichier contenant une adresse e-mail.</li>
+<li>Une <b>copie de sécurité</b> est faite avant chaque publication, transfert ou retour (10 gardées). Un numéro déjà servi est refusé. Le retour en arrière épargne la copie choisie, vérifie la somme de contrôle après écriture, et n'écrit le journal et l'état qu'en cas de réussite.</li>
+<li>Aucun envoi, commit ni push sans <code>--confirme</code> ; les fichiers de PROD dans un envoi (même « tous ») exigent <code>--confirme-prod</code>, donné par le mot PROD. L'identité Git est locale, avec une adresse « noreply » de GitHub, imposée aussi pour les mises à jour du dépôt.</li>
+<li>Les icônes de DEV (violette), TEST (orange) et PROD (normale) sont fabriquées par <code>Outils\icones_env.js</code>, sans réseau.</li>
+</ul>
+<div class="nv"><b class="t">État de vérification</b>
+<b>Fait</b> : test automatique complet de l'outil dans un dossier temporaire (faux dépôt distant, faux site local, fichiers leurres contenant de fausses adresses et de faux secrets), 181 vérifications au dernier passage consigné ; premier réglage Git fait par le responsable du projet ; DEV publié et envoyé sur GitHub en réel, GitHub Pages actif.<br>
+<b>Non vérifié</b> : le menu lui-même n'est contrôlé que par analyse du script (syntaxe, ASCII, pauses), pas par exécution automatique ; un transfert réel vers TEST ou PROD n'a pas eu lieu ; l'authentification GitHub sur un autre poste ; la couleur de thème de PROD (#14213D) reste à valider. Le vocabulaire interne du moteur (« livraison ») n'est pas encore aligné sur celui du menu (« publication »).</div>
+
+<h2 id="g8">8. Les tests</h2>
+<p>Les tests sont des programmes Node lancés à la main, un à la fois, depuis le dossier du projet. Ils ne demandent ni navigateur ni réseau. Aucune intégration continue n'est en place : <b>rien ne les lance automatiquement</b>. Les nombres ci-dessous viennent des notes de passage (dernier passage consigné). Cette édition du guide ne les a pas relancés.</p>
+<table>
+<tr><th>Test</th><th>Ce qu'il vérifie</th><th>Résultat consigné</th></tr>
+<tr><td><code>dev_regles_identite.js</code>, <code>dev_regles_lot1.js</code> à <code>lot6.js</code></td><td>Les fichiers de règles, rôle par rôle, dans les 3 environnements (chaque lot rejoue les précédents)</td><td>identité à lot 5 : 274, 246, 118, 200, 77, 204 : 0 écart ; lot 6 : 109 vérifications, 0 écart (après adaptation à l'heure du serveur) ; mutations du nœud connexions : 58, dont 50 détectées et 8 équivalentes justifiées, 0 survivante ; au plus 4 lectures distinctes</td></tr>
+<tr><td><code>dev_connexions_appli.js</code></td><td>Enregistrement de la première et de la dernière connexion</td><td>fait partie de la série complète ci-dessous</td></tr>
+<tr><td><b>Série complète</b></td><td>Tous les tests ci-dessus lancés l'un après l'autre, le 18/10/2026</td><td>23 tests, aucun échec, 7 min 27 s (de 11:41 à 11:48) ; les plus longs : outil de publication 283 s, import 99 s. Relevé le 18/10 (message de la session Application), à refaire à chaque publication.</td></tr>
+<tr><td><code>mutations_regles.js</code></td><td>Retire chaque condition des règles : un test doit échouer</td><td>0 survivante non justifiée (22 à 40 variantes « équivalentes » documentées par lot)</td></tr>
+<tr><td><code>dev_regles_methodes.js</code></td><td>Aucune méthode hors du langage des règles ; en-tête et ligne de fin des fichiers à coller</td><td>résultat non consigné dans les notes lues</td></tr>
+<tr><td><code>dev_codegs.js</code></td><td>Code.gs avec des doublures des services Google</td><td>297</td></tr>
+<tr><td><code>dev_identite_appli.js</code></td><td>Personnes : ajout, retrait, suppression d'une personne, rôles, ordre des écritures</td><td>103</td></tr>
+<tr><td><code>dev_articles_appli.js</code>, <code>dev_mouvements_appli.js</code></td><td>Articles et prix ; matrice rôle par action du journal</td><td>43 ; 129</td></tr>
+<tr><td><code>dev_photos_appli.js</code>, <code>dev_import_appli.js</code></td><td>Suppression des photos par lots ; import (jusqu'à 3000 lignes, 50000 avec une option)</td><td>23 ; 72</td></tr>
+<tr><td><code>dev_emails_appli.js</code></td><td>Ce que l'application écrit dans les règles d'e-mails</td><td>49</td></tr>
+<tr><td><code>dev_sauvegardes_appli.js</code></td><td>Sauvegarde complète, restauration, purge, appels à Code.gs (simulé)</td><td>85</td></tr>
+<tr><td><code>dev_verification_appli.js</code>, <code>dev_url_env.js</code></td><td>Vérification d'adresse, mot de passe aléatoire ; toute adresse de la base porte le préfixe d'environnement</td><td>49 ; 75</td></tr>
+<tr><td><code>dev_proprietaire_appli.js</code>, <code>dev_retrait_appli.js</code>, <code>dev_menu_pauses.js</code></td><td>Marqueur du propriétaire de la copie ; retrait en étapes et reprise ; analyse du menu</td><td>nombres non consignés dans les notes lues</td></tr>
+<tr><td><code>dev_deployer.js</code></td><td>Outil de publication complet sans réseau</td><td>181</td></tr>
+</table>
+<h3>Ce qui est automatique</h3>
+<p>Le vrai code de l'application tourne contre les vraies règles dans un banc (<code>Outils\banc_appli.js</code>) : base en mémoire, stockage local en mémoire, service d'e-mails simulé. Les calculs purs des écrans sont testés par chargement du socle hors navigateur.</p>
+<h3>Ce qui n'est PAS automatique ou pas vérifié</h3>
+<ul>
+<li><b>Le moteur des règles n'est pas celui de Firebase</b> : c'est un évaluateur écrit pour le projet. Les règles ont été essayées dans le simulateur officiel à la main, pour l'identité et le pire cas du journal seulement.</li>
+<li><b>Aucun test avec un vrai navigateur</b> dans le jeu validé. Un script d'essai visuel de l'écran de connexion existe (<code>dev_connexion.js</code>) mais demande un outil de pilotage de navigateur ; il n'a pas été relancé.</li>
+<li><b>Aucun test avec de vrais services Google</b> : les e-mails, les déclencheurs, les quotas, la suppression de compte ne sont vérifiés qu'à la main en DEV, et partiellement.</li>
+<li><b>Téléphone</b> : caméra, scanner, installation sur l'écran d'accueil, hors ligne long : à la main, non fait de façon systématique.</li>
+<li><b>TEST et PROD</b> : aucun essai réel.</li>
+<li><b>Fichiers de test devenus incohérents</b> : <code>dev_alignement_code.js</code>, <code>faux_serveur.js</code> et un fichier <code>dev_regles_*</code> au numéro périmé citent des fichiers de règles qui n'existent plus dans <code>Firebase\</code>. Ils ne font pas partie du jeu validé ; on ne sait pas s'ils s'exécutent encore. Ils sont à retirer ou à remettre à jour (rien n'a été supprimé par cette édition).</li>
+<li>Les tests <b>n'ont pas été relancés</b> par la personne qui a écrit ce guide.</li>
+</ul>
+
+<h2 id="g9">9. Procédures</h2>
+<h3>Publier les règles Firebase</h3>
+<ol class="pas">
+<li>Ouvrir le menu, option 11, puis « Guide : règles Firebase ». Le fichier <code>rules_02_lot6_console.txt</code> s'ouvre dans le Bloc-notes.</li>
+<li>Vérifier la première ligne (« lot 6 - ... date heure ») et la dernière (« fin lot 6 »).</li>
+<li>Tout sélectionner et copier (Ctrl+A, Ctrl+C).</li>
+<li>Console Firebase, Realtime Database, onglet Règles : tout sélectionner, coller (Ctrl+A, Ctrl+V).</li>
+<li>Pour une règle modifiée : essayer d'abord dans le simulateur de la console ; garder le fichier précédent pour revenir en arrière.</li>
+<li>Cliquer sur Publier. Aucune erreur rouge ne doit apparaître. Les règles couvrent les trois environnements.</li>
+</ol>
+<h3>Déployer Code.gs (environ 15 minutes)</h3>
+<ol class="pas">
+<li>Vérifier que le compte Google connecté est propriétaire du projet Firebase ET du projet Apps Script « Scanpocket » (console Firebase, paramètres du projet, utilisateurs et autorisations).</li>
+<li>Dans l'éditeur Apps Script du projet « Scanpocket » (vide) : paramètres du projet, cocher l'affichage du manifeste.</li>
+<li>Coller le contenu de <code>AppsScript\appsscript.json</code> dans le manifeste, puis le contenu de <code>AppsScript\Code.gs</code> dans le code. Enregistrer. Contrôler la première ligne du fichier collé (numéro, date, heure).</li>
+<li>Choisir la fonction <code>autoriser</code> et l'exécuter : accepter les sept droits avec le compte propriétaire.</li>
+<li>Déployer, nouveau déploiement, application web : exécuter en tant que « moi », accès « tout le monde ». Copier l'adresse (elle se termine par <code>/exec</code>). Elle n'est pas secrète mais ne doit pas être publiée.</li>
+<li>Ouvrir l'adresse dans un navigateur : un texte fixe doit répondre. Il prouve seulement que le service répond.</li>
+<li>Dans l'application, pour chaque environnement : Administration, E-mails, « Adresse du service d'envoi » : coller l'adresse.</li>
+<li>Administration, Utilisateurs, « Supprimer un compte de connexion », « Diagnostic des autorisations ». Attendu : « cloud-platform PRESENT » et « Acces a la base : ok ». Si la base répond 401 ou 403 : le compte qui a déployé n'est pas propriétaire du projet Firebase. Si « insufficient authentication scopes » : refaire l'étape 4.</li>
+<li>Essayer « Envoyer un test » (écran E-mails), puis activer le déclencheur si des envois planifiés sont voulus.</li>
+</ol>
+<p><b>Mise à jour de Code.gs</b> : copier le fichier en place dans l'historique, coller le nouveau, enregistrer, puis « Gérer les déploiements », crayon, « Nouvelle version », déployer : l'adresse ne change pas. Si les droits du manifeste changent, refaire l'étape 4.</p>
+<p><b>Ne jamais coller</b> dans ce projet un script venant d'un autre projet.</p>
+<h3>Publier l'application</h3>
+<ol class="pas">
+<li><code>node EnvDev\assembler.js</code> : assemble l'application.</li>
+<li>Lancer le menu (<code>Outils\__Deployer.cmd</code>), option 3 : « Publier en DEV ». Le moteur contrôle les sources, prend le numéro suivant et prépare <code>Publication\dev</code>.</li>
+<li>Option 5 : envoyer sur GitHub. Lire la liste des fichiers, confirmer. GitHub Pages met 1 à 2 minutes à publier.</li>
+<li>Option 1 : l'état doit dire que tout est en ligne. Ouvrir le site et contrôler le numéro affiché.</li>
+<li>Pour passer à TEST : option 4, transfert de DEV vers TEST (ou publication directe), puis envoi. Pour PROD : option 4, transfert de TEST vers PROD, taper le mot PROD, puis envoi (le mot PROD est redemandé).</li>
+<li>Après chaque publication, les appareils proposent de recharger quand ils détectent le nouveau numéro.</li>
+</ol>
+<h3>Autres</h3>
+<ul>
+<li><b>Revenir en arrière</b> : menu option 7, choisir la copie de sécurité.</li>
+<li><b>Nouvel environnement vide</b> : saisir le premier Admin en JSON (partie 3), puis donner l'adresse du service d'e-mails dans l'application de cet environnement.</li>
+<li><b>Adresse du site dans les e-mails</b> : propriété <code>SITE</code> du script ; à contrôler après la première publication de chaque dossier (l'adresse répond « introuvable » tant que rien n'est publié).</li>
+</ul>
+<div class="nv"><b class="t">État de vérification</b>Fait : les procédures « règles », « Code.gs » et « publier en DEV puis envoyer » ont été suivies en réel par le responsable du projet (règles collées jusqu'au lot 5, Code.gs déployé, DEV publié et envoyé). Non vérifié : la procédure vers TEST et PROD, le retour en arrière réel, la publication depuis un autre poste.</div>
+
+<h2 id="g10">10. Dépannage</h2>
+<table>
+<tr><th>Message ou symptôme</th><th>Cause probable</th></tr>
+<tr><td>« jeton invalide »</td><td>Session expirée ou jeton d'un autre projet : se reconnecter.</td></tr>
+<tr><td>« compte non autorisé »</td><td>La personne n'a pas de fiche active dans cet environnement.</td></tr>
+<tr><td>« adresse e-mail non vérifiée »</td><td>La personne n'a pas terminé le lien de choix du mot de passe.</td></tr>
+<tr><td>« trop de tentatives »</td><td>Seuil d'échecs de jeton dépassé : attendre 10 minutes.</td></tr>
+<tr><td>« quota quotidien d'e-mails ... presque épuisé »</td><td>Le compte Google a presque épuisé son quota du jour : réessayer le lendemain.</td></tr>
+<tr><td>Rien ne part en TEST ou PROD</td><td>L'adresse du service d'envoi n'est pas saisie dans l'application de cet environnement.</td></tr>
+<tr><td>Diagnostic : base refusée</td><td>Le compte qui exécute le script n'est pas propriétaire du projet Firebase.</td></tr>
+<tr><td>Les envois planifiés ne partent pas</td><td>Déclencheur inactif (il est commun aux trois environnements).</td></tr>
+<tr><td>Collage des règles refusé</td><td>Collage incomplet : contrôler la dernière ligne « fin lot 6 ».</td></tr>
+<tr><td>Écriture refusée dans l'application</td><td>Rôle insuffisant ou champ non prévu par les règles ; la ligne reste marquée « refusée » sur l'appareil.</td></tr>
+</table>
+
+<h2 id="g11">11. Limites, risques connus, suite</h2>
+<ul>
+<li>Le déclencheur horaire est unique pour les trois environnements : un Admin de DEV peut l'arrêter pour PROD.</li>
+<li>Un Admin peut s'attribuer le rôle SuperAdmin. Les protections « SuperAdmin » sont donc nominales ; le code de confirmation demandé dans l'application évite les erreurs de clic mais n'est pas secret (calculé et vérifié sur l'appareil) et ne protège pas contre un Admin malveillant ; la protection réelle est le choix des personnes Admin. Un mot de passe de confirmation vérifié côté serveur, ou l'attribution du rôle SuperAdmin réservée aux SuperAdmin, sont à étudier plus tard (non décidé).</li>
+<li>Au-delà du seuil d'échecs de jeton, le service refuse les jetons inconnus : il se protège mais peut être rendu indisponible aux personnes sans jeton en cache.</li>
+<li>Le service d'e-mails n'a plus de trace « personne anonymisée » ; le journal des e-mails ne descend pas sous 30 jours.</li>
+<li>Le compte de connexion est commun aux trois environnements : il n'est supprimé (automatiquement, par « Supprimer cette personne », ou à la main) que s'il ne reste aucune fiche ni accès pour l'adresse dans aucun des trois.</li>
+<li>Reste à faire : essais réels (téléphone et scanner, inventaires, photos, e-mails automatiques et déclencheur), TEST et PROD, test réel de l'écriture groupée refusée en entier, nettoyage des données d'essai de DEV, alignement du vocabulaire du moteur de publication, nettoyage des tests périmés.</li>
+</ul>
+<h3>Adresses utiles (génériques)</h3>
+<ul>
+<li>GitHub : dépôt du projet et pages de téléversement.</li>
+<li>Console Firebase : Realtime Database (données, règles), Authentication (comptes), paramètres du projet (utilisateurs et autorisations).</li>
+<li>Éditeur Google Apps Script : projet « Scanpocket ».</li>
+</ul>
+</main></body></html>

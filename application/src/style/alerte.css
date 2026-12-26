@@ -1,0 +1,4 @@
+/* alerte « Sauvegarde complete a faire » : bouton a droite du texte (accueil) et pastille rouge sur la carte « Sauvegardes » de l'Administration */
+#home .alerte .hl{cursor:default}#home .alerte .btn{flex:0 0 auto;min-height:38px;padding:2px 14px}
+#adm_sauvegardes{position:relative}
+.pastille{position:absolute;top:8px;right:8px;width:14px;height:14px;border-radius:50%;background:#D64545;border:2px solid var(--card)}
