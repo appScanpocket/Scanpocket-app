@@ -11,23 +11,27 @@ echo ==========================================================
 echo    SCANPOCKET - outils de developpement - version %VER%
 echo ==========================================================
 echo.
-echo    1. LOCAL : essayer mes modifications sur mon PC
-echo    2. TEST  : livrer la version a une autre personne
-echo    3. PROD  : passer en production la version testee
+echo  Serveurs sur ce PC :
+call "%~dp0_etat_serveurs.cmd"
 echo.
-echo    4. Envoyer vers GitHub
-echo    5. Autres actions (tests, etat, adresse GitHub...)
+echo    1. DEMARRER un serveur : local, test ou prod
+echo    2. ARRETER un serveur
+echo    3. TEST  : livrer la version a une autre personne
+echo    4. PROD  : passer en production la version testee
+echo    5. Envoyer vers GitHub
+echo    6. Autres actions (tests, etat, adresse GitHub...)
 echo.
 echo    0. Quitter
 echo.
 set "CHOIX="
 set /p "CHOIX=Votre choix : "
 set "S="
-if "%CHOIX%"=="1" set "S=_local"
-if "%CHOIX%"=="2" set "S=_test"
-if "%CHOIX%"=="3" set "S=_prod"
-if "%CHOIX%"=="4" set "S=_envoyer"
-if "%CHOIX%"=="5" goto autres
+if "%CHOIX%"=="1" set "S=_demarrer"
+if "%CHOIX%"=="2" set "S=_arreter"
+if "%CHOIX%"=="3" set "S=_test"
+if "%CHOIX%"=="4" set "S=_prod"
+if "%CHOIX%"=="5" set "S=_envoyer"
+if "%CHOIX%"=="6" goto autres
 if "%CHOIX%"=="0" exit /b 0
 if not defined S goto menu
 echo.

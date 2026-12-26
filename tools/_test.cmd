@@ -43,4 +43,4 @@ set "PUB="
 set /p "PUB=Publier le zip sur GitHub ? (o/N) : "
 if /i "%PUB%"=="o" call "%~dp0_publier.cmd" test
 echo.
-echo Si le test est concluant : choix 3 du menu (Passer en PROD).
+echo Si le test est concluant : choix 4 du menu (Passer en PROD).
