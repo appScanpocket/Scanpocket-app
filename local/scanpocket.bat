@@ -5,10 +5,12 @@ cd /d "%~dp0"
 set "NODE=node"
 if exist "%~dp0runtime\node.exe" set "NODE=%~dp0runtime\node.exe"
 title Scanpocket
+set "VER="
+for /f "usebackq delims=" %%v in (`"%NODE%" serveur.js version 2^>nul`) do set "VER=%%v"
 :menu
 cls
 echo ==========================================================
-echo    SCANPOCKET - serveur local
+echo    SCANPOCKET - serveur local - version %VER%
 echo ==========================================================
 echo.
 echo    1. Installer          (premiere fois, administrateur)

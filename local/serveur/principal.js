@@ -25,7 +25,7 @@ async function demarrer(cfg, opts) {
 
   let ca = null, tls = null;
   if (!opts.sansHttps) { tls = certs.preparer(path.join(cfg.dossierDonneesAbs, 'certificats'), cfgMod.hotesCertificat(cfg)); ca = tls; }
-  const configJs = 'window.APP_ENV = { name: ' + JSON.stringify(cfg.env.toUpperCase()) + ', title: ' + JSON.stringify(cfg.titre) + ', url: location.origin, apiKey: "local" };\n'; /* meme site que l'application */
+  const configJs = 'window.APP_ENV = { name: ' + JSON.stringify(cfg.env.toUpperCase()) + ', title: ' + JSON.stringify(cfg.titre) + ', version: ' + JSON.stringify(cfg.version) + ', url: location.origin, apiKey: "local" };\n'; /* meme site que l'application */
 
   async function route(req, res) {
     let url; try { url = new URL(req.url, 'http://x'); } catch (e) { res.writeHead(400); return res.end(); }
@@ -37,7 +37,7 @@ async function demarrer(cfg, opts) {
       if (await service.traiter(req, res, url)) return;
       if (url.pathname === '/config.js') { res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache' }); return res.end(configJs); }
       if (url.pathname === '/activer') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(pages.activation(cfg.titre)); }
-      if (url.pathname === '/aide') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(pages.aide(cfg.titre, origine())); }
+      if (url.pathname === '/aide') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(pages.aide(cfg.titre, origine(), cfg.version)); }
       if (url.pathname === '/ca.crt' && ca) { res.writeHead(200, { 'Content-Type': 'application/x-x509-ca-cert', 'Content-Disposition': 'attachment; filename="scanpocket-ca.crt"' }); return res.end(ca.autoritePem); }
       if (statique(req, res, url)) return;
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Introuvable');
@@ -53,7 +53,7 @@ async function demarrer(cfg, opts) {
   if (!opts.sansHttps) {
     const clair = http.createServer((req, res) => {
       const u = new URL(req.url, 'http://x');
-      if (u.pathname === '/' || u.pathname === '/aide') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(pages.aide(cfg.titre, origine())); }
+      if (u.pathname === '/' || u.pathname === '/aide') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(pages.aide(cfg.titre, origine(), cfg.version)); }
       if (u.pathname === '/ca.crt') { res.writeHead(200, { 'Content-Type': 'application/x-x509-ca-cert', 'Content-Disposition': 'attachment; filename="scanpocket-ca.crt"' }); return res.end(ca.autoritePem); }
       const h = String(req.headers.host || hotePublic).replace(/:\d+$/, '');
       res.writeHead(301, { Location: 'https://' + h + ':' + cfg.port + req.url }); res.end();

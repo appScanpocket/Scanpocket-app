@@ -32,12 +32,18 @@ function charger(dossier) {
   if (process.env.SCANPOCKET_DONNEES) cfg.dossierDonnees = process.env.SCANPOCKET_DONNEES; /* essais : autre dossier de donnees */
   if (process.env.SCANPOCKET_PORT) cfg.port = Number(process.env.SCANPOCKET_PORT);
   cfg.dossierRacine = dossier || racine();
+  cfg.version = lireVersion(cfg.dossierRacine);
   cfg.dossierDonneesAbs = path.resolve(cfg.dossierRacine, cfg.dossierDonnees);
   return cfg;
 }
+/* numero de version : fichier VERSION (a la racine du projet, ou du dossier livre) */
+function lireVersion(dossier) {
+  for (const f of [path.join(dossier, 'VERSION'), path.join(dossier, '..', 'VERSION')]) { try { const v = fs.readFileSync(f, 'utf8').trim(); if (/^[0-9][0-9A-Za-z.+-]*$/.test(v)) return v; } catch (e) { /* suivant */ } }
+  return '0.0.0';
+}
 function enregistrer(cfg, dossier) {
   if (process.env.SCANPOCKET_DONNEES || process.env.SCANPOCKET_PORT) return; /* essais : les reglages temporaires ne sont jamais ecrits */
-  const { dossierRacine, dossierDonneesAbs, ...pur } = cfg;
+  const { dossierRacine, dossierDonneesAbs, version, ...pur } = cfg;
   fs.writeFileSync(path.join(dossier || racine(), 'config.json'), JSON.stringify(pur, null, 2) + '\n');
 }
 /* adresses IPv4 du PC sur ses reseaux (hors boucle locale) */

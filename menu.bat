@@ -4,10 +4,11 @@ rem Double-cliquez sur ce fichier.
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
 title Scanpocket - outils de developpement
+set /p VER=<VERSION
 :menu
 cls
 echo ==========================================================
-echo    SCANPOCKET - outils de developpement
+echo    SCANPOCKET - outils de developpement - version %VER%
 echo ==========================================================
 echo.
 echo    1. Construire l'application locale   (local\app)
@@ -18,6 +19,7 @@ echo    5. Enregistrer les modifications     (commit local)
 echo    6. ENVOYER VERS GITHUB               (push de la branche main)
 echo    7. Voir l'adresse GitHub / la changer
 echo    8. Lancer l'environnement LOCAL ici    (poste de developpement)
+echo    9. Creer une nouvelle version        (numero + etiquette git)
 echo.
 echo    0. Quitter
 echo.
@@ -30,6 +32,7 @@ if "%CHOIX%"=="4" goto etat
 if "%CHOIX%"=="5" goto commit
 if "%CHOIX%"=="6" goto envoyer
 if "%CHOIX%"=="7" goto adresse
+if "%CHOIX%"=="9" goto version
 if "%CHOIX%"=="8" goto local
 if "%CHOIX%"=="0" exit /b 0
 goto menu
@@ -99,6 +102,7 @@ set "OK="
 set /p "OK=Envoyer la branche main vers GitHub ? (o/N) : "
 if /i not "%OK%"=="o" goto menu
 git push -u origin main
+if not errorlevel 1 git push origin --tags
 goto retour
 
 :adresse
@@ -111,6 +115,22 @@ if not defined URL goto menu
 git remote remove origin >nul 2>&1
 git remote add origin "%URL%"
 git remote -v
+goto retour
+
+:version
+echo.
+echo Version actuelle : %VER%
+echo Exemples : 1.0.1 (correction), 1.1.0 (nouveaute), 2.0.0 (changement majeur)
+set "NV="
+set /p "NV=Nouveau numero (vide = annuler) : "
+if not defined NV goto menu
+git status --short | findstr /r "." >nul && (echo Enregistrez d'abord les modifications ^(choix 5^). & goto retour)
+> VERSION echo %NV%
+git add VERSION
+git commit -m "Version %NV%"
+git tag v%NV%
+echo.
+echo Version %NV% creee. Pour la publier : choix 6 ^(envoie aussi les etiquettes^).
 goto retour
 
 :retour

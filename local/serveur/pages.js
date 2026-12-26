@@ -5,8 +5,8 @@ const STYLE = 'body{font-family:system-ui,Arial,sans-serif;max-width:560px;margi
 const page = (titre, corps) => '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(titre) + '</title><style>' + STYLE + '</style></head><body>' + corps + '</body></html>';
 
 /* adresse : https://hote:port (sans barre finale) */
-function aide(titre, adresseHttps) {
-  return page(titre + ' - installation', '<h1>' + esc(titre) + '</h1><p>Pour utiliser l\'application (caméra, mode hors ligne), le téléphone doit faire confiance à ce serveur. À faire <b>une seule fois</b> par téléphone.</p>' +
+function aide(titre, adresseHttps, version) {
+  return page(titre + ' - installation', '<h1>' + esc(titre) + (version ? ' <small>v' + esc(version) + '</small>' : '') + '</h1><p>Pour utiliser l\'application (caméra, mode hors ligne), le téléphone doit faire confiance à ce serveur. À faire <b>une seule fois</b> par téléphone.</p>' +
     '<p><a class="bouton" href="/ca.crt">1. Télécharger le certificat</a></p>' +
     '<ol start="2"><li>Ouvrir <b>Réglages</b> du téléphone, puis <b>Sécurité et confidentialité</b> (le nom varie selon la marque).</li>' +
     '<li><b>Plus de paramètres de sécurité</b>, puis <b>Chiffrement et identifiants</b>, puis <b>Installer un certificat</b>.</li>' +

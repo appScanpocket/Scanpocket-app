@@ -29,7 +29,7 @@ async function main() {
     if (!fs.existsSync(path.join(__dirname, 'app', 'index.html'))) throw new Error('application absente : lancez d\'abord  node construire.js');
     const http = process.argv.includes('--http'); /* essais en local seulement : HTTP sur 127.0.0.1 (localhost est un contexte securise pour le navigateur) */
     const s = await demarrer(http ? Object.assign({}, cfg, { ecoute: '127.0.0.1' }) : cfg, http ? { sansHttps: true } : undefined);
-    console.log('Scanpocket demarre (environnement ' + cfg.profil + ', espace "' + cfg.env + '"). Donnees : ' + cfg.dossierDonneesAbs);
+    console.log('Scanpocket ' + cfg.version + ' demarre (environnement ' + cfg.profil + ', espace "' + cfg.env + '"). Donnees : ' + cfg.dossierDonneesAbs);
     afficherAdresses(cfg);
     const stop = () => { console.log('Arret...'); s.arreter().then(() => process.exit(0)); };
     process.on('SIGINT', stop); process.on('SIGTERM', stop);
@@ -56,6 +56,7 @@ async function main() {
     return;
   }
   if (cmd === 'ports') { console.log(cfg.port + ',' + cfg.portHttp); return; }
+  if (cmd === 'version') { console.log(cfg.version); return; }
   if (cmd === 'nom') { console.log(cfgMod.nomService(cfg)); return; }
   if (cmd === 'adresses') { afficherAdresses(cfg); return; }
   if (cmd === 'importer') {
