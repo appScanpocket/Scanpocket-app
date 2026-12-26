@@ -99,7 +99,7 @@ function appliquer(texte, paires) {
 const MOTS = /(^|[^A-Za-zÀ-ÿ_$.])(tu|toi|ton|ta|tes|te|t'|Saisis|Choisis|Appuie|Vérifie|Contacte|Reconnecte|Clique|Touche|Scanne|Ouvre|Utilise|Garde|Réessaie|Essaie|Regarde|Attends|Sélectionne|Renseigne|Ajoute|Confirme|Tape|Reviens|Assure-toi|colle-le)([^A-Za-zÀ-ÿ_]|$)/;
 function restes(texte) {
   const r = [], lit = /'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g;
-  texte.split('\n').forEach((l, i) => { let m; lit.lastIndex = 0; while ((m = lit.exec(l))) { const s = m[1] !== undefined ? m[1] : m[2]; if (s.length > 6 && / /.test(s) && MOTS.test(s)) r.push((i + 1) + ': ' + s.slice(0, 160)); } });
+  texte.split('\n').forEach((l, i) => { let m; if (/^\s*(\/\*|\/\/|\*)/.test(l)) return; /* commentaires : jamais affiches */ lit.lastIndex = 0; while ((m = lit.exec(l))) { const s = m[1] !== undefined ? m[1] : m[2]; if (s.length > 6 && / /.test(s) && MOTS.test(s)) r.push((i + 1) + ': ' + s.slice(0, 160)); } });
   return r;
 }
 module.exports = { PAIRES, appliquer, restes };

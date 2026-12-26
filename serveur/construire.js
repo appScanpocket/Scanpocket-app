@@ -48,7 +48,7 @@ html = adapter('index.html', html, [
 const ton = require('./serveur/ton.js');
 const rt = ton.appliquer(html);
 html = rt.texte;
-if (rt.absentes.length) console.log('ton : ' + rt.absentes.length + ' entree(s) sans effet (deja traitees ou absentes)');
+if (rt.absentes.length && process.env.TON_DETAIL) console.log('ton : ' + rt.absentes.length + ' entree(s) sans effet (deja traitees ou absentes)');
 const reste = ton.restes(html);
 if (reste.length) console.log('ton : ' + reste.length + ' texte(s) a verifier :\n  ' + reste.join('\n  '));
 fs.mkdirSync(sortie, { recursive: true });
