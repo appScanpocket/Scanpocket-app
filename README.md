@@ -23,7 +23,7 @@ Elle fonctionne **entièrement en local** : un PC Windows sert de serveur sur le
 
 ## Utilisation
 
-Double-cliquer sur `tools\tools.bat` : construire, tester, lancer l'environnement local, préparer une livraison test ou prod, envoyer vers GitHub.
+Double-cliquer sur `tools\tools.cmd` : construire, tester, lancer l'environnement local, préparer une livraison test ou prod, envoyer vers GitHub.
 
 Guide d'installation du serveur : `serveur/GUIDE_INSTALLATION.md`.
 
