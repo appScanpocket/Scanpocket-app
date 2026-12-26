@@ -24,6 +24,7 @@ function racine() { return path.resolve(__dirname, '..'); }
 function charger(dossier) {
   const f = path.join(dossier || racine(), 'config.json'); let c = {};
   if (fs.existsSync(f)) { try { c = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { throw new Error('config.json illisible : ' + e.message); } }
+  if (process.env.SCANPOCKET_PROFIL) c = {}; /* profil impose (poste de developpement, essais) : config.json n'est ni lu ni ecrit */
   const profil = process.env.SCANPOCKET_PROFIL || c.profil || 'prod';
   if (!PROFILS[profil]) throw new Error('profil inconnu : ' + profil + ' (local, test ou prod)');
   const cfg = Object.assign({}, DEFAUTS, PROFILS[profil], c, { profil }, { sauvegardes: Object.assign({}, DEFAUTS.sauvegardes, c.sauvegardes || {}) });
@@ -42,7 +43,7 @@ function lireVersion(dossier) {
   return '0.0.0';
 }
 function enregistrer(cfg, dossier) {
-  if (process.env.SCANPOCKET_DONNEES || process.env.SCANPOCKET_PORT) return; /* essais : les reglages temporaires ne sont jamais ecrits */
+  if (process.env.SCANPOCKET_DONNEES || process.env.SCANPOCKET_PORT || process.env.SCANPOCKET_PROFIL) return; /* essais : les reglages temporaires ne sont jamais ecrits */
   const { dossierRacine, dossierDonneesAbs, version, ...pur } = cfg;
   fs.writeFileSync(path.join(dossier || racine(), 'config.json'), JSON.stringify(pur, null, 2) + '\n');
 }

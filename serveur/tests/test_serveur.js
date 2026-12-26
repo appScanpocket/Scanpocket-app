@@ -2,6 +2,7 @@
 /* Test du serveur complet en HTTPS reel (certificat local) : application, config, certificat, connexion, lecture protegee, redirection HTTP.
    Usage : node serveur\tests\test_serveur.js */
 const fs = require('fs'), os = require('os'), path = require('path'), https = require('https'), http = require('http');
+process.env.SCANPOCKET_PROFIL = 'prod'; /* le test ne depend pas d'un config.json eventuel */
 const cfgMod = require('../serveur/config'), { demarrer } = require('../serveur/principal'), inst = require('../serveur/installation');
 let ok = 0, ko = 0;
 const verif = (nom, cond, plus) => { if (cond) ok++; else { ko++; console.log('ECHEC :', nom, plus === undefined ? '' : JSON.stringify(plus).slice(0, 300)); } };
