@@ -2,7 +2,7 @@
 rem Scanpocket - outils de developpement (poste de developpement, pas sur le PC serveur).
 rem Double-cliquez sur ce fichier.
 setlocal EnableDelayedExpansion
-cd /d "%~dp0"
+cd /d "%~dp0.."
 title Scanpocket - outils de developpement
 set /p VER=<VERSION
 :menu
