@@ -1,5 +1,5 @@
 'use strict';
-/* Prepare la livraison : local\livraison\Scanpocket-local\ (+ un .zip), pret a copier sur le PC serveur.
+/* Prepare la livraison : local\livraison\Scanpocket-<env>\ (+ un .zip), pret a copier sur le PC serveur.
    Usage : node livrer.js [--avec-node]     --avec-node ajoute runtime\node.exe (copie du Node utilise ici) : le PC cible n'a alors rien a installer. */
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const avecNode = process.argv.includes('--avec-node');

@@ -1,5 +1,5 @@
 'use strict';
-/* Test de l'API REST + base SQLite + regles, avec les vraies regles (rules_02_lot6.json). Usage : node local\tests\test_rest.js */
+/* Test de l'API REST + base SQLite + regles, avec les vraies regles (rules_02_lot6.json). Usage : node serveur\tests\test_rest.js */
 const fs = require('fs'), path = require('path'), http = require('http');
 const R = require('../serveur/regles'), { Base } = require('../serveur/base'), { creerRest } = require('../serveur/rest');
 const regles = R.lireRegles(fs.readFileSync(path.join(__dirname, '..', '..', 'regles', 'regles.json'), 'utf8'));

@@ -1,6 +1,6 @@
 'use strict';
 /* Test du serveur complet en HTTPS reel (certificat local) : application, config, certificat, connexion, lecture protegee, redirection HTTP.
-   Usage : node local\tests\test_serveur.js */
+   Usage : node serveur\tests\test_serveur.js */
 const fs = require('fs'), os = require('os'), path = require('path'), https = require('https'), http = require('http');
 const cfgMod = require('../serveur/config'), { demarrer } = require('../serveur/principal'), inst = require('../serveur/installation');
 let ok = 0, ko = 0;

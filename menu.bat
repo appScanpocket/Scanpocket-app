@@ -11,7 +11,7 @@ echo ==========================================================
 echo    SCANPOCKET - outils de developpement - version %VER%
 echo ==========================================================
 echo.
-echo    1. Construire l'application locale   (local\app)
+echo    1. Construire l'application locale   (serveur\app)
 echo    2. Lancer les tests
 echo    3. Preparer une livraison TEST ou PROD (zip)
 echo    4. Etat du projet (fichiers modifies)
@@ -39,14 +39,14 @@ goto menu
 
 :construire
 echo.
-node local\construire.js
+node serveur\construire.js
 goto retour
 
 :tests
 echo.
 for %%T in (regles rest comptes service serveur) do (
   echo --- test_%%T
-  node local\tests\test_%%T.js
+  node serveur\tests\test_%%T.js
 )
 goto retour
 
@@ -57,17 +57,17 @@ set /p "ENVL=Environnement (test / prod) : "
 if /i not "%ENVL%"=="test" if /i not "%ENVL%"=="prod" goto menu
 set "AVECNODE="
 set /p "AVECNODE=Inclure Node.js dans la livraison ? (o/N) : "
-if /i "%AVECNODE%"=="o" (node local\livrer.js --env %ENVL% --avec-node) else (node local\livrer.js --env %ENVL%)
+if /i "%AVECNODE%"=="o" (node serveur\livrer.js --env %ENVL% --avec-node) else (node serveur\livrer.js --env %ENVL%)
 goto retour
 
 :local
 echo.
-echo Environnement LOCAL : espace dev, ports 8643 et 8280, donnees dans local\donnees_local
+echo Environnement LOCAL : espace dev, ports 8643 et 8280, donnees dans serveur\donnees_local
 echo Ctrl+C pour arreter.
-node local\construire.js
+node serveur\construire.js
 set "SCANPOCKET_PROFIL=local"
-if not exist "local\donnees_local" node local\serveur.js installer
-node local\serveur.js
+if not exist "serveur\donnees_local" node serveur\serveur.js installer
+node serveur\serveur.js
 goto retour
 
 :etat

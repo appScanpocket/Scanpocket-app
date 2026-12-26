@@ -8,7 +8,7 @@ Elle fonctionne **entièrement en local** : un PC Windows sert de serveur sur le
 | Dossier | Contenu |
 |---|---|
 | `application/` | Sources de l'application (interface, hors ligne, lecture des bons de livraison, icônes) |
-| `local/` | Serveur local (Node.js 24, sans dépendance), installation Windows, tests, livraison |
+| `serveur/` | Serveur local (Node.js 24, sans dépendance), installation Windows, tests, livraison |
 | `regles/` | `regles.json` : règles de sécurité d'accès aux données, appliquées par le serveur |
 | `service/` | `Code.gs` : envoi des alertes, administration et restauration, exécuté par le serveur |
 | `doc/` | Documentation et contrat d'interface |
@@ -25,7 +25,7 @@ Elle fonctionne **entièrement en local** : un PC Windows sert de serveur sur le
 
 Double-cliquer sur `menu.bat` : construire, tester, lancer l'environnement local, préparer une livraison test ou prod, envoyer vers GitHub.
 
-Guide d'installation du serveur : `local/GUIDE_INSTALLATION.md`.
+Guide d'installation du serveur : `serveur/GUIDE_INSTALLATION.md`.
 
 ## Licences tierces
 

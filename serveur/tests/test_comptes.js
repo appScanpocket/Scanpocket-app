@@ -1,5 +1,5 @@
 'use strict';
-/* Test des comptes locaux : connexion, jetons, renouvellement, code d'activation, blocage. Usage : node local\tests\test_comptes.js */
+/* Test des comptes locaux : connexion, jetons, renouvellement, code d'activation, blocage. Usage : node serveur\tests\test_comptes.js */
 const http = require('http');
 const { Base } = require('../serveur/base'), { Comptes, creerAuthHttp } = require('../serveur/comptes');
 let ok = 0, ko = 0;

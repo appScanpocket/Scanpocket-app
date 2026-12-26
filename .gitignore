@@ -1,10 +1,10 @@
 # Donnees et fichiers generes : jamais dans git
-local/app/
-local/livraison/
-local/donnees*/
-local/certificats/
-local/.test_donnees*/
-local/config.json
+serveur/app/
+serveur/livraison/
+serveur/donnees*/
+serveur/certificats/
+serveur/.test_donnees*/
+serveur/config.json
 node_modules/
 *.db
 *.db-wal

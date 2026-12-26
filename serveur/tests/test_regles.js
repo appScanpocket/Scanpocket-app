@@ -1,5 +1,5 @@
 'use strict';
-/* Test de l'interpreteur de regles : 1) toutes les expressions de rules_02_lot6.json se compilent ; 2) quelques cas de droits sur une base d'essai. Usage : node local\tests\test_regles.js */
+/* Test de l'interpreteur de regles : 1) toutes les expressions de rules_02_lot6.json se compilent ; 2) quelques cas de droits sur une base d'essai. Usage : node serveur\tests\test_regles.js */
 const fs = require('fs'), path = require('path');
 const R = require('../serveur/regles');
 const rules = R.lireRegles(fs.readFileSync(path.join(__dirname, '..', '..', 'regles', 'regles.json'), 'utf8'));

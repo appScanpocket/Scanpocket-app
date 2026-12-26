@@ -1,5 +1,5 @@
 'use strict';
-/* Construit local\app\ a partir des sources de l'application (application\src) SANS les modifier :
+/* Construit serveur\app\ a partir des sources de l'application (application\src) SANS les modifier :
    1. assemble src\index.src.html (les inclusions <!--@include-->) ; 2. applique les adaptations locales ci-dessous (chacune doit trouver son repere EXACTEMENT une fois, sinon la construction echoue) ;
    3. copie le service worker, le manifeste, bl\ (lecture des bons de livraison) et les icones.
    Usage : node construire.js */
@@ -74,4 +74,4 @@ fs.writeFileSync(path.join(sortie, 'manifest.json'), man);
 fs.cpSync(path.join(dev, 'bl'), path.join(sortie, 'bl'), { recursive: true });
 fs.mkdirSync(path.join(sortie, 'EnvCommon'), { recursive: true });
 ['icon-splash-192.png', 'icon-splash-512.png'].forEach(f => fs.copyFileSync(path.join(commun, f), path.join(sortie, 'EnvCommon', f)));
-console.log('local\\app construit : index.html ' + html.length + ' caracteres');
+console.log('serveur\\app construit : index.html ' + html.length + ' caracteres');

@@ -1,6 +1,6 @@
 'use strict';
 /* Test du service (Code.gs execute dans Node) : test, notify, alertes, nettoyage, declencheur, restauration, codes d'activation, suppression de compte.
-   Usage : node local\tests\test_service.js */
+   Usage : node serveur\tests\test_service.js */
 const http = require('http'), zlib = require('zlib');
 const { Base } = require('../serveur/base'), { Comptes } = require('../serveur/comptes'), { creerService } = require('../serveur/service');
 let ok = 0, ko = 0;

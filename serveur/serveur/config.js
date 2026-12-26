@@ -1,5 +1,5 @@
 'use strict';
-/* Reglages du serveur local : local\config.json (cree par l'assistant, modifiable a la main). Toute cle absente prend la valeur par defaut. */
+/* Reglages du serveur local : serveur\config.json (cree par l'assistant, modifiable a la main). Toute cle absente prend la valeur par defaut. */
 const fs = require('fs'), os = require('os'), path = require('path');
 
 const DEFAUTS = {
