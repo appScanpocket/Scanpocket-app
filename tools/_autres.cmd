@@ -8,10 +8,10 @@ echo    Autres actions
 echo ==========================================================
 echo.
 echo    1. Construire l application seulement
-echo    5. Lancer les tests
 echo    2. Etat du projet (fichiers modifies)
 echo    3. Enregistrer les modifications sans livrer
 echo    4. Voir / changer l'adresse GitHub
+echo    5. Lancer les tests
 echo.
 echo    0. Retour
 echo.
