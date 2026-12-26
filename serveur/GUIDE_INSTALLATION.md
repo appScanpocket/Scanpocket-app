@@ -66,6 +66,10 @@ Import d'une sauvegarde en ligne de commande : `node serveur.js importer <fichie
 2. Remplacer les dossiers `app`, `serveur`, `regles`, `service` et les fichiers `.bat`, `serveur.js` par ceux de la nouvelle livraison. **Ne pas toucher** à `donnees` ni à `config.json`.
 3. Relancer le serveur avec `relancer.bat`.
 
+### Mise à jour simplifiée
+
+Dans `scanpocket.bat`, choix **M** : décompressez le nouveau zip dans un dossier temporaire, glissez ce dossier dans la fenêtre, puis confirmez. Le programme arrête le serveur, sauvegarde les données, remplace les fichiers de l'application (jamais `donnees` ni `config.json`), puis relance. Une livraison d'un autre environnement (test à la place de prod) est refusée.
+
 ## 7. En cas de problème
 
 | Symptôme | Cause probable | Action |

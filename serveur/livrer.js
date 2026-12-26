@@ -19,7 +19,7 @@ copier(path.join(ici, 'serveur'), 'serveur');
 copier(path.join(ici, 'app'), 'app');
 copier(path.join(racine, 'regles', 'regles.json'), path.join('regles', 'rules.json'));
 copier(path.join(racine, 'service', 'Code.gs'), path.join('service', 'Code.gs'));
-['scanpocket.bat', 'demarrer.bat', 'installer.bat', 'desinstaller.bat', 'arreter.bat', 'relancer.bat'].forEach(f => copier(path.join(ici, f), f));
+['scanpocket.bat', 'mettre_a_jour.bat', 'demarrer.bat', 'installer.bat', 'desinstaller.bat', 'arreter.bat', 'relancer.bat'].forEach(f => copier(path.join(ici, f), f));
 copier(path.join(ici, 'GUIDE_INSTALLATION.md'), 'LISEZMOI.md');
 copier(path.join(racine, 'VERSION'), 'VERSION');
 const version = fs.readFileSync(path.join(racine, 'VERSION'), 'utf8').trim();

@@ -6,11 +6,14 @@ set "NODE=node"
 if exist "%~dp0runtime\node.exe" set "NODE=%~dp0runtime\node.exe"
 title Scanpocket
 set "VER="
+set "ENVN="
+for /f "usebackq delims=" %%e in (`""%NODE%" serveur.js nom 2^>nul"`) do set "ENVN=%%e"
 for /f "usebackq delims=" %%v in (`"%NODE%" serveur.js version 2^>nul`) do set "VER=%%v"
 :menu
 cls
 echo ==========================================================
 echo    SCANPOCKET - serveur local - version %VER%
+echo    Environnement : %ENVN%
 echo ==========================================================
 echo.
 echo    1. Installer          (premiere fois, administrateur)
@@ -22,6 +25,7 @@ echo    6. Sauvegarder maintenant
 echo    7. Importer une sauvegarde
 echo    8. Consulter le journal
 echo    9. Desinstaller
+echo    M. Mettre a jour (nouvelle version)
 echo.
 echo    0. Quitter
 echo.
@@ -36,7 +40,21 @@ if "%CHOIX%"=="6" goto sauvegarde
 if "%CHOIX%"=="7" goto importer
 if "%CHOIX%"=="8" goto journal
 if "%CHOIX%"=="9" call "%~dp0desinstaller.bat" & goto retour
+if /i "%CHOIX%"=="m" goto maj
 if "%CHOIX%"=="0" exit /b 0
+goto menu
+
+:maj
+echo.
+echo 1. Decompressez le nouveau zip dans un dossier temporaire.
+echo 2. Glissez ce dossier dans cette fenetre, puis appuyez sur Entree.
+set "NOUVEAU="
+set /p "NOUVEAU=Dossier de la nouvelle version : "
+if not defined NOUVEAU goto menu
+set "NOUVEAU=%NOUVEAU:"=%"
+if "%NOUVEAU:~-1%"=="\" set "NOUVEAU=%NOUVEAU:~0,-1%"
+copy /y "%~dp0mettre_a_jour.bat" "%TEMP%\scanpocket_maj.bat" >nul
+call "%TEMP%\scanpocket_maj.bat" "%~dp0." "%NOUVEAU%"
 goto menu
 
 :adresses
